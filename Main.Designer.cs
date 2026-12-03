@@ -66,10 +66,6 @@
             this.lblResCavern = new System.Windows.Forms.Label();
             this.flwRes = new System.Windows.Forms.FlowLayoutPanel();
             this.cbRecommended = new System.Windows.Forms.CheckBox();
-            this.lblShader = new System.Windows.Forms.Label();
-            this.flwShader = new System.Windows.Forms.FlowLayoutPanel();
-            this.rbShaderBC = new System.Windows.Forms.RadioButton();
-            this.rbShaderNN = new System.Windows.Forms.RadioButton();
             this.btnSave = new System.Windows.Forms.Button();
             this.lblHeadingExtended = new System.Windows.Forms.Label();
             this.flwExtended = new System.Windows.Forms.FlowLayoutPanel();
@@ -80,8 +76,11 @@
             this.flwRenderer = new System.Windows.Forms.FlowLayoutPanel();
             this.rbRenderOGL = new System.Windows.Forms.RadioButton();
             this.rbRenderD3D9 = new System.Windows.Forms.RadioButton();
+            this.lblShader = new System.Windows.Forms.Label();
+            this.flwShader = new System.Windows.Forms.FlowLayoutPanel();
+            this.rbShaderBC = new System.Windows.Forms.RadioButton();
+            this.rbShaderNN = new System.Windows.Forms.RadioButton();
             this.timerProcess = new System.Windows.Forms.Timer(this.components);
-            this.cbZoomUI = new System.Windows.Forms.CheckBox();
             this.tblDesign.SuspendLayout();
             this.flwDisplay.SuspendLayout();
             this.flwZoom.SuspendLayout();
@@ -90,9 +89,9 @@
             this.flwResOpen.SuspendLayout();
             this.flwResCavern.SuspendLayout();
             this.flwRes.SuspendLayout();
-            this.flwShader.SuspendLayout();
             this.flwExtended.SuspendLayout();
             this.flwRenderer.SuspendLayout();
+            this.flwShader.SuspendLayout();
             this.SuspendLayout();
             // 
             // tblDesign
@@ -158,9 +157,9 @@
             this.flwDisplay.Controls.Add(this.rbDisplayWindowed);
             this.flwDisplay.Controls.Add(this.rbDisplayFullscreen);
             this.flwDisplay.Controls.Add(this.rbDisplayBorderless);
-            this.flwDisplay.Location = new System.Drawing.Point(183, 183);
+            this.flwDisplay.Location = new System.Drawing.Point(166, 251);
             this.flwDisplay.Name = "flwDisplay";
-            this.flwDisplay.Size = new System.Drawing.Size(354, 82);
+            this.flwDisplay.Size = new System.Drawing.Size(316, 78);
             this.flwDisplay.TabIndex = 4;
             // 
             // rbDisplayWindowed
@@ -169,7 +168,7 @@
             this.rbDisplayWindowed.AutoSize = true;
             this.rbDisplayWindowed.Location = new System.Drawing.Point(3, 3);
             this.rbDisplayWindowed.Name = "rbDisplayWindowed";
-            this.rbDisplayWindowed.Size = new System.Drawing.Size(171, 35);
+            this.rbDisplayWindowed.Size = new System.Drawing.Size(153, 33);
             this.rbDisplayWindowed.TabIndex = 0;
             this.rbDisplayWindowed.Text = "Windowed";
             this.rbDisplayWindowed.UseVisualStyleBackColor = true;
@@ -179,9 +178,9 @@
             // 
             this.rbDisplayFullscreen.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbDisplayFullscreen.AutoSize = true;
-            this.rbDisplayFullscreen.Location = new System.Drawing.Point(180, 3);
+            this.rbDisplayFullscreen.Location = new System.Drawing.Point(162, 3);
             this.rbDisplayFullscreen.Name = "rbDisplayFullscreen";
-            this.rbDisplayFullscreen.Size = new System.Drawing.Size(171, 35);
+            this.rbDisplayFullscreen.Size = new System.Drawing.Size(151, 33);
             this.rbDisplayFullscreen.TabIndex = 1;
             this.rbDisplayFullscreen.Text = "Fullscreen";
             this.rbDisplayFullscreen.UseVisualStyleBackColor = true;
@@ -192,9 +191,9 @@
             this.rbDisplayBorderless.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbDisplayBorderless.AutoSize = true;
             this.rbDisplayBorderless.Checked = true;
-            this.rbDisplayBorderless.Location = new System.Drawing.Point(3, 44);
+            this.rbDisplayBorderless.Location = new System.Drawing.Point(3, 42);
             this.rbDisplayBorderless.Name = "rbDisplayBorderless";
-            this.rbDisplayBorderless.Size = new System.Drawing.Size(175, 35);
+            this.rbDisplayBorderless.Size = new System.Drawing.Size(156, 33);
             this.rbDisplayBorderless.TabIndex = 2;
             this.rbDisplayBorderless.TabStop = true;
             this.rbDisplayBorderless.Text = "Borderless";
@@ -206,10 +205,10 @@
             this.lblApplications.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.lblApplications.AutoSize = true;
             this.lblApplications.BackColor = System.Drawing.Color.Transparent;
-            this.lblApplications.Location = new System.Drawing.Point(16, 879);
+            this.lblApplications.Location = new System.Drawing.Point(16, 873);
             this.lblApplications.Margin = new System.Windows.Forms.Padding(3);
             this.lblApplications.Name = "lblApplications";
-            this.lblApplications.Size = new System.Drawing.Size(161, 31);
+            this.lblApplications.Size = new System.Drawing.Size(144, 29);
             this.lblApplications.TabIndex = 12;
             this.lblApplications.Text = "Applications";
             this.lblApplications.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -220,10 +219,10 @@
             this.lblResolution.AutoSize = true;
             this.lblResolution.BackColor = System.Drawing.Color.Transparent;
             this.lblResolution.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblResolution.Location = new System.Drawing.Point(24, 56);
+            this.lblResolution.Location = new System.Drawing.Point(22, 54);
             this.lblResolution.Margin = new System.Windows.Forms.Padding(3);
             this.lblResolution.Name = "lblResolution";
-            this.lblResolution.Size = new System.Drawing.Size(153, 31);
+            this.lblResolution.Size = new System.Drawing.Size(138, 29);
             this.lblResolution.TabIndex = 1;
             this.lblResolution.Text = "Resolution";
             this.lblResolution.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -234,10 +233,10 @@
             this.lblMode.AutoSize = true;
             this.lblMode.BackColor = System.Drawing.Color.Transparent;
             this.lblMode.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMode.Location = new System.Drawing.Point(92, 208);
+            this.lblMode.Location = new System.Drawing.Point(81, 275);
             this.lblMode.Margin = new System.Windows.Forms.Padding(3);
             this.lblMode.Name = "lblMode";
-            this.lblMode.Size = new System.Drawing.Size(85, 31);
+            this.lblMode.Size = new System.Drawing.Size(79, 29);
             this.lblMode.TabIndex = 4;
             this.lblMode.Text = "Mode";
             // 
@@ -247,10 +246,10 @@
             this.lblVsync.AutoSize = true;
             this.lblVsync.BackColor = System.Drawing.Color.Transparent;
             this.lblVsync.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVsync.Location = new System.Drawing.Point(69, 271);
+            this.lblVsync.Location = new System.Drawing.Point(66, 333);
             this.lblVsync.Margin = new System.Windows.Forms.Padding(3, 1, 3, 3);
             this.lblVsync.Name = "lblVsync";
-            this.lblVsync.Size = new System.Drawing.Size(108, 31);
+            this.lblVsync.Size = new System.Drawing.Size(94, 29);
             this.lblVsync.TabIndex = 5;
             this.lblVsync.Text = "V-Sync";
             // 
@@ -260,10 +259,10 @@
             this.lblZoom.AutoSize = true;
             this.lblZoom.BackColor = System.Drawing.Color.Transparent;
             this.lblZoom.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblZoom.Location = new System.Drawing.Point(90, 359);
+            this.lblZoom.Location = new System.Drawing.Point(81, 415);
             this.lblZoom.Margin = new System.Windows.Forms.Padding(3, 5, 3, 3);
             this.lblZoom.Name = "lblZoom";
-            this.lblZoom.Size = new System.Drawing.Size(87, 31);
+            this.lblZoom.Size = new System.Drawing.Size(79, 29);
             this.lblZoom.TabIndex = 7;
             this.lblZoom.Text = "Zoom";
             // 
@@ -274,12 +273,11 @@
             this.flwZoom.Controls.Add(this.cbZoomMouse);
             this.flwZoom.Controls.Add(this.cbZoomKeyboard);
             this.flwZoom.Controls.Add(this.cbZoomTouch);
-            this.flwZoom.Controls.Add(this.cbZoomUI);
             this.flwZoom.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flwZoom.Location = new System.Drawing.Point(183, 354);
+            this.flwZoom.Location = new System.Drawing.Point(166, 410);
             this.flwZoom.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flwZoom.Name = "flwZoom";
-            this.flwZoom.Size = new System.Drawing.Size(299, 164);
+            this.flwZoom.Size = new System.Drawing.Size(253, 117);
             this.flwZoom.TabIndex = 7;
             // 
             // cbZoomMouse
@@ -287,7 +285,7 @@
             this.cbZoomMouse.AutoSize = true;
             this.cbZoomMouse.Location = new System.Drawing.Point(3, 3);
             this.cbZoomMouse.Name = "cbZoomMouse";
-            this.cbZoomMouse.Size = new System.Drawing.Size(276, 35);
+            this.cbZoomMouse.Size = new System.Drawing.Size(247, 33);
             this.cbZoomMouse.TabIndex = 0;
             this.cbZoomMouse.Text = "Mouse scroll wheel";
             this.cbZoomMouse.UseVisualStyleBackColor = true;
@@ -296,9 +294,9 @@
             // cbZoomKeyboard
             // 
             this.cbZoomKeyboard.AutoSize = true;
-            this.cbZoomKeyboard.Location = new System.Drawing.Point(3, 44);
+            this.cbZoomKeyboard.Location = new System.Drawing.Point(3, 42);
             this.cbZoomKeyboard.Name = "cbZoomKeyboard";
-            this.cbZoomKeyboard.Size = new System.Drawing.Size(220, 35);
+            this.cbZoomKeyboard.Size = new System.Drawing.Size(194, 33);
             this.cbZoomKeyboard.TabIndex = 1;
             this.cbZoomKeyboard.Text = "Keyboard (+/-)";
             this.cbZoomKeyboard.UseVisualStyleBackColor = true;
@@ -307,9 +305,9 @@
             // cbZoomTouch
             // 
             this.cbZoomTouch.AutoSize = true;
-            this.cbZoomTouch.Location = new System.Drawing.Point(3, 85);
+            this.cbZoomTouch.Location = new System.Drawing.Point(3, 81);
             this.cbZoomTouch.Name = "cbZoomTouch";
-            this.cbZoomTouch.Size = new System.Drawing.Size(204, 35);
+            this.cbZoomTouch.Size = new System.Drawing.Size(180, 33);
             this.cbZoomTouch.TabIndex = 2;
             this.cbZoomTouch.Text = "Touchscreen";
             this.cbZoomTouch.UseVisualStyleBackColor = true;
@@ -325,7 +323,7 @@
             this.lblHeadingDisplay.Location = new System.Drawing.Point(16, 15);
             this.lblHeadingDisplay.Margin = new System.Windows.Forms.Padding(3);
             this.lblHeadingDisplay.Name = "lblHeadingDisplay";
-            this.lblHeadingDisplay.Size = new System.Drawing.Size(161, 33);
+            this.lblHeadingDisplay.Size = new System.Drawing.Size(144, 31);
             this.lblHeadingDisplay.TabIndex = 0;
             this.lblHeadingDisplay.Text = "Display";
             this.lblHeadingDisplay.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -337,10 +335,10 @@
             this.lblHeadingAudio.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblHeadingAudio.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblHeadingAudio.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHeadingAudio.Location = new System.Drawing.Point(16, 809);
+            this.lblHeadingAudio.Location = new System.Drawing.Point(16, 806);
             this.lblHeadingAudio.Margin = new System.Windows.Forms.Padding(3);
             this.lblHeadingAudio.Name = "lblHeadingAudio";
-            this.lblHeadingAudio.Size = new System.Drawing.Size(161, 33);
+            this.lblHeadingAudio.Size = new System.Drawing.Size(144, 31);
             this.lblHeadingAudio.TabIndex = 11;
             this.lblHeadingAudio.Text = "Audio";
             this.lblHeadingAudio.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -351,9 +349,9 @@
             this.flwAudio.BackColor = System.Drawing.Color.Transparent;
             this.flwAudio.Controls.Add(this.btnVolume);
             this.flwAudio.Controls.Add(this.btnSoundbank);
-            this.flwAudio.Location = new System.Drawing.Point(183, 848);
+            this.flwAudio.Location = new System.Drawing.Point(166, 843);
             this.flwAudio.Name = "flwAudio";
-            this.flwAudio.Size = new System.Drawing.Size(287, 94);
+            this.flwAudio.Size = new System.Drawing.Size(261, 90);
             this.flwAudio.TabIndex = 12;
             // 
             // btnVolume
@@ -365,7 +363,7 @@
             this.btnVolume.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnVolume.Location = new System.Drawing.Point(3, 3);
             this.btnVolume.Name = "btnVolume";
-            this.btnVolume.Size = new System.Drawing.Size(253, 41);
+            this.btnVolume.Size = new System.Drawing.Size(230, 39);
             this.btnVolume.TabIndex = 0;
             this.btnVolume.Text = "Volume Settings";
             this.btnVolume.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -379,9 +377,9 @@
             this.btnSoundbank.BackColor = System.Drawing.SystemColors.Control;
             this.btnSoundbank.Image = ((System.Drawing.Image)(resources.GetObject("btnSoundbank.Image")));
             this.btnSoundbank.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSoundbank.Location = new System.Drawing.Point(3, 50);
+            this.btnSoundbank.Location = new System.Drawing.Point(3, 48);
             this.btnSoundbank.Name = "btnSoundbank";
-            this.btnSoundbank.Size = new System.Drawing.Size(281, 41);
+            this.btnSoundbank.Size = new System.Drawing.Size(255, 39);
             this.btnSoundbank.TabIndex = 1;
             this.btnSoundbank.Text = "Sound Bank Editor";
             this.btnSoundbank.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
@@ -393,9 +391,9 @@
             this.flwVsync.AutoSize = true;
             this.flwVsync.BackColor = System.Drawing.Color.Transparent;
             this.flwVsync.Controls.Add(this.cbVsync);
-            this.flwVsync.Location = new System.Drawing.Point(183, 271);
+            this.flwVsync.Location = new System.Drawing.Point(166, 335);
             this.flwVsync.Name = "flwVsync";
-            this.flwVsync.Size = new System.Drawing.Size(34, 33);
+            this.flwVsync.Size = new System.Drawing.Size(28, 27);
             this.flwVsync.TabIndex = 5;
             // 
             // cbVsync
@@ -403,7 +401,7 @@
             this.cbVsync.AutoSize = true;
             this.cbVsync.Location = new System.Drawing.Point(3, 3);
             this.cbVsync.Name = "cbVsync";
-            this.cbVsync.Size = new System.Drawing.Size(28, 27);
+            this.cbVsync.Size = new System.Drawing.Size(22, 21);
             this.cbVsync.TabIndex = 0;
             this.cbVsync.UseVisualStyleBackColor = true;
             this.cbVsync.CheckedChanged += new System.EventHandler(this.controlChange);
@@ -416,10 +414,10 @@
             this.lblError.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblError.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblError.ForeColor = System.Drawing.Color.Red;
-            this.lblError.Location = new System.Drawing.Point(16, 948);
+            this.lblError.Location = new System.Drawing.Point(16, 939);
             this.lblError.Margin = new System.Windows.Forms.Padding(3);
             this.lblError.Name = "lblError";
-            this.lblError.Size = new System.Drawing.Size(529, 31);
+            this.lblError.Size = new System.Drawing.Size(471, 29);
             this.lblError.TabIndex = 0;
             this.lblError.Visible = false;
             // 
@@ -431,29 +429,29 @@
             this.flwResOpen.Controls.Add(this.txtWidthOpen);
             this.flwResOpen.Controls.Add(this.lblHeightOpen);
             this.flwResOpen.Controls.Add(this.txtHeightOpen);
-            this.flwResOpen.Location = new System.Drawing.Point(183, 92);
+            this.flwResOpen.Location = new System.Drawing.Point(166, 88);
             this.flwResOpen.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flwResOpen.Name = "flwResOpen";
-            this.flwResOpen.Size = new System.Drawing.Size(350, 44);
+            this.flwResOpen.Size = new System.Drawing.Size(250, 80);
             this.flwResOpen.TabIndex = 2;
             // 
             // lblWidthOpen
             // 
             this.lblWidthOpen.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblWidthOpen.AutoSize = true;
-            this.lblWidthOpen.Location = new System.Drawing.Point(3, 6);
+            this.lblWidthOpen.Location = new System.Drawing.Point(3, 5);
             this.lblWidthOpen.Margin = new System.Windows.Forms.Padding(3);
             this.lblWidthOpen.Name = "lblWidthOpen";
-            this.lblWidthOpen.Size = new System.Drawing.Size(83, 31);
+            this.lblWidthOpen.Size = new System.Drawing.Size(74, 29);
             this.lblWidthOpen.TabIndex = 0;
             this.lblWidthOpen.Text = "Width";
             // 
             // txtWidthOpen
             // 
             this.txtWidthOpen.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.txtWidthOpen.Location = new System.Drawing.Point(92, 3);
+            this.txtWidthOpen.Location = new System.Drawing.Point(83, 3);
             this.txtWidthOpen.Name = "txtWidthOpen";
-            this.txtWidthOpen.Size = new System.Drawing.Size(75, 38);
+            this.txtWidthOpen.Size = new System.Drawing.Size(75, 34);
             this.txtWidthOpen.TabIndex = 1;
             this.txtWidthOpen.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtWidthOpen.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtRes_KeyPress);
@@ -462,19 +460,19 @@
             // 
             this.lblHeightOpen.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblHeightOpen.AutoSize = true;
-            this.lblHeightOpen.Location = new System.Drawing.Point(173, 6);
+            this.lblHeightOpen.Location = new System.Drawing.Point(164, 5);
             this.lblHeightOpen.Margin = new System.Windows.Forms.Padding(3);
             this.lblHeightOpen.Name = "lblHeightOpen";
-            this.lblHeightOpen.Size = new System.Drawing.Size(93, 31);
+            this.lblHeightOpen.Size = new System.Drawing.Size(83, 29);
             this.lblHeightOpen.TabIndex = 2;
             this.lblHeightOpen.Text = "Height";
             // 
             // txtHeightOpen
             // 
             this.txtHeightOpen.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.txtHeightOpen.Location = new System.Drawing.Point(272, 3);
+            this.txtHeightOpen.Location = new System.Drawing.Point(3, 43);
             this.txtHeightOpen.Name = "txtHeightOpen";
-            this.txtHeightOpen.Size = new System.Drawing.Size(75, 38);
+            this.txtHeightOpen.Size = new System.Drawing.Size(75, 34);
             this.txtHeightOpen.TabIndex = 3;
             this.txtHeightOpen.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtHeightOpen.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtRes_KeyPress);
@@ -487,29 +485,29 @@
             this.flwResCavern.Controls.Add(this.txtWidthCavern);
             this.flwResCavern.Controls.Add(this.lblHeightCavern);
             this.flwResCavern.Controls.Add(this.txtHeightCavern);
-            this.flwResCavern.Location = new System.Drawing.Point(183, 136);
+            this.flwResCavern.Location = new System.Drawing.Point(166, 168);
             this.flwResCavern.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flwResCavern.Name = "flwResCavern";
-            this.flwResCavern.Size = new System.Drawing.Size(350, 44);
+            this.flwResCavern.Size = new System.Drawing.Size(250, 80);
             this.flwResCavern.TabIndex = 3;
             // 
             // lblWidthCavern
             // 
             this.lblWidthCavern.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblWidthCavern.AutoSize = true;
-            this.lblWidthCavern.Location = new System.Drawing.Point(3, 6);
+            this.lblWidthCavern.Location = new System.Drawing.Point(3, 5);
             this.lblWidthCavern.Margin = new System.Windows.Forms.Padding(3);
             this.lblWidthCavern.Name = "lblWidthCavern";
-            this.lblWidthCavern.Size = new System.Drawing.Size(83, 31);
+            this.lblWidthCavern.Size = new System.Drawing.Size(74, 29);
             this.lblWidthCavern.TabIndex = 0;
             this.lblWidthCavern.Text = "Width";
             // 
             // txtWidthCavern
             // 
             this.txtWidthCavern.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.txtWidthCavern.Location = new System.Drawing.Point(92, 3);
+            this.txtWidthCavern.Location = new System.Drawing.Point(83, 3);
             this.txtWidthCavern.Name = "txtWidthCavern";
-            this.txtWidthCavern.Size = new System.Drawing.Size(75, 38);
+            this.txtWidthCavern.Size = new System.Drawing.Size(75, 34);
             this.txtWidthCavern.TabIndex = 1;
             this.txtWidthCavern.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -517,19 +515,19 @@
             // 
             this.lblHeightCavern.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.lblHeightCavern.AutoSize = true;
-            this.lblHeightCavern.Location = new System.Drawing.Point(173, 6);
+            this.lblHeightCavern.Location = new System.Drawing.Point(164, 5);
             this.lblHeightCavern.Margin = new System.Windows.Forms.Padding(3);
             this.lblHeightCavern.Name = "lblHeightCavern";
-            this.lblHeightCavern.Size = new System.Drawing.Size(93, 31);
+            this.lblHeightCavern.Size = new System.Drawing.Size(83, 29);
             this.lblHeightCavern.TabIndex = 2;
             this.lblHeightCavern.Text = "Height";
             // 
             // txtHeightCavern
             // 
             this.txtHeightCavern.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.txtHeightCavern.Location = new System.Drawing.Point(272, 3);
+            this.txtHeightCavern.Location = new System.Drawing.Point(3, 43);
             this.txtHeightCavern.Name = "txtHeightCavern";
-            this.txtHeightCavern.Size = new System.Drawing.Size(75, 38);
+            this.txtHeightCavern.Size = new System.Drawing.Size(75, 34);
             this.txtHeightCavern.TabIndex = 3;
             this.txtHeightCavern.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
@@ -539,10 +537,10 @@
             this.lblResOpen.AutoSize = true;
             this.lblResOpen.BackColor = System.Drawing.Color.Transparent;
             this.lblResOpen.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.857143F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblResOpen.Location = new System.Drawing.Point(97, 98);
+            this.lblResOpen.Location = new System.Drawing.Point(87, 113);
             this.lblResOpen.Margin = new System.Windows.Forms.Padding(3);
             this.lblResOpen.Name = "lblResOpen";
-            this.lblResOpen.Size = new System.Drawing.Size(80, 31);
+            this.lblResOpen.Size = new System.Drawing.Size(73, 29);
             this.lblResOpen.TabIndex = 2;
             this.lblResOpen.Text = "Open";
             this.lblResOpen.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -553,10 +551,10 @@
             this.lblResCavern.AutoSize = true;
             this.lblResCavern.BackColor = System.Drawing.Color.Transparent;
             this.lblResCavern.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.857143F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblResCavern.Location = new System.Drawing.Point(75, 142);
+            this.lblResCavern.Location = new System.Drawing.Point(71, 193);
             this.lblResCavern.Margin = new System.Windows.Forms.Padding(3);
             this.lblResCavern.Name = "lblResCavern";
-            this.lblResCavern.Size = new System.Drawing.Size(102, 31);
+            this.lblResCavern.Size = new System.Drawing.Size(89, 29);
             this.lblResCavern.TabIndex = 3;
             this.lblResCavern.Text = "Cavern";
             this.lblResCavern.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -566,10 +564,10 @@
             this.flwRes.AutoSize = true;
             this.flwRes.BackColor = System.Drawing.Color.Transparent;
             this.flwRes.Controls.Add(this.cbRecommended);
-            this.flwRes.Location = new System.Drawing.Point(183, 51);
+            this.flwRes.Location = new System.Drawing.Point(166, 49);
             this.flwRes.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flwRes.Name = "flwRes";
-            this.flwRes.Size = new System.Drawing.Size(280, 41);
+            this.flwRes.Size = new System.Drawing.Size(251, 39);
             this.flwRes.TabIndex = 1;
             // 
             // cbRecommended
@@ -578,60 +576,12 @@
             this.cbRecommended.AutoSize = true;
             this.cbRecommended.Location = new System.Drawing.Point(3, 3);
             this.cbRecommended.Name = "cbRecommended";
-            this.cbRecommended.Size = new System.Drawing.Size(274, 35);
+            this.cbRecommended.Size = new System.Drawing.Size(245, 33);
             this.cbRecommended.TabIndex = 0;
             this.cbRecommended.Text = "Use recommended";
             this.cbRecommended.TextAlign = System.Drawing.ContentAlignment.TopLeft;
             this.cbRecommended.UseVisualStyleBackColor = true;
             this.cbRecommended.CheckedChanged += new System.EventHandler(this.cbRecommended_CheckedChanged);
-            // 
-            // lblShader
-            // 
-            this.lblShader.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            this.lblShader.AutoSize = true;
-            this.lblShader.BackColor = System.Drawing.Color.Transparent;
-            this.lblShader.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblShader.Location = new System.Drawing.Point(70, 525);
-            this.lblShader.Margin = new System.Windows.Forms.Padding(3, 1, 3, 3);
-            this.lblShader.Name = "lblShader";
-            this.lblShader.Size = new System.Drawing.Size(107, 31);
-            this.lblShader.TabIndex = 8;
-            this.lblShader.Text = "Shader";
-            // 
-            // flwShader
-            // 
-            this.flwShader.AutoSize = true;
-            this.flwShader.BackColor = System.Drawing.Color.Transparent;
-            this.flwShader.Controls.Add(this.rbShaderBC);
-            this.flwShader.Controls.Add(this.rbShaderNN);
-            this.flwShader.Location = new System.Drawing.Point(183, 521);
-            this.flwShader.Name = "flwShader";
-            this.flwShader.Size = new System.Drawing.Size(284, 41);
-            this.flwShader.TabIndex = 8;
-            // 
-            // rbShaderBC
-            // 
-            this.rbShaderBC.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.rbShaderBC.AutoSize = true;
-            this.rbShaderBC.Checked = true;
-            this.rbShaderBC.Location = new System.Drawing.Point(3, 3);
-            this.rbShaderBC.Name = "rbShaderBC";
-            this.rbShaderBC.Size = new System.Drawing.Size(138, 35);
-            this.rbShaderBC.TabIndex = 0;
-            this.rbShaderBC.TabStop = true;
-            this.rbShaderBC.Text = "Smooth";
-            this.rbShaderBC.UseVisualStyleBackColor = true;
-            // 
-            // rbShaderNN
-            // 
-            this.rbShaderNN.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.rbShaderNN.AutoSize = true;
-            this.rbShaderNN.Location = new System.Drawing.Point(147, 3);
-            this.rbShaderNN.Name = "rbShaderNN";
-            this.rbShaderNN.Size = new System.Drawing.Size(134, 35);
-            this.rbShaderNN.TabIndex = 1;
-            this.rbShaderNN.Text = "Classic";
-            this.rbShaderNN.UseVisualStyleBackColor = true;
             // 
             // btnSave
             // 
@@ -639,11 +589,11 @@
             this.btnSave.AutoSize = true;
             this.btnSave.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tblDesign.SetColumnSpan(this.btnSave, 2);
-            this.btnSave.Location = new System.Drawing.Point(169, 742);
+            this.btnSave.Location = new System.Drawing.Point(152, 741);
             this.btnSave.Margin = new System.Windows.Forms.Padding(3, 15, 3, 3);
             this.btnSave.Name = "btnSave";
             this.btnSave.Padding = new System.Windows.Forms.Padding(10);
-            this.btnSave.Size = new System.Drawing.Size(222, 61);
+            this.btnSave.Size = new System.Drawing.Size(199, 59);
             this.btnSave.TabIndex = 10;
             this.btnSave.Text = "Save Changes";
             this.btnSave.UseVisualStyleBackColor = true;
@@ -656,10 +606,10 @@
             this.lblHeadingExtended.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
             this.lblHeadingExtended.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblHeadingExtended.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHeadingExtended.Location = new System.Drawing.Point(16, 568);
+            this.lblHeadingExtended.Location = new System.Drawing.Point(16, 575);
             this.lblHeadingExtended.Margin = new System.Windows.Forms.Padding(3);
             this.lblHeadingExtended.Name = "lblHeadingExtended";
-            this.lblHeadingExtended.Size = new System.Drawing.Size(161, 33);
+            this.lblHeadingExtended.Size = new System.Drawing.Size(144, 31);
             this.lblHeadingExtended.TabIndex = 9;
             this.lblHeadingExtended.Text = "Game";
             this.lblHeadingExtended.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -672,10 +622,10 @@
             this.flwExtended.Controls.Add(this.cbExtBlood);
             this.flwExtended.Controls.Add(this.cbFastCPU);
             this.flwExtended.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flwExtended.Location = new System.Drawing.Point(183, 604);
+            this.flwExtended.Location = new System.Drawing.Point(166, 609);
             this.flwExtended.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flwExtended.Name = "flwExtended";
-            this.flwExtended.Size = new System.Drawing.Size(362, 123);
+            this.flwExtended.Size = new System.Drawing.Size(321, 117);
             this.flwExtended.TabIndex = 9;
             // 
             // cbExtChat
@@ -683,7 +633,7 @@
             this.cbExtChat.AutoSize = true;
             this.cbExtChat.Location = new System.Drawing.Point(3, 3);
             this.cbExtChat.Name = "cbExtChat";
-            this.cbExtChat.Size = new System.Drawing.Size(356, 35);
+            this.cbExtChat.Size = new System.Drawing.Size(315, 33);
             this.cbExtChat.TabIndex = 0;
             this.cbExtChat.Text = "Extended chat box editing";
             this.cbExtChat.UseVisualStyleBackColor = true;
@@ -691,9 +641,9 @@
             // cbExtBlood
             // 
             this.cbExtBlood.AutoSize = true;
-            this.cbExtBlood.Location = new System.Drawing.Point(3, 44);
+            this.cbExtBlood.Location = new System.Drawing.Point(3, 42);
             this.cbExtBlood.Name = "cbExtBlood";
-            this.cbExtBlood.Size = new System.Drawing.Size(115, 35);
+            this.cbExtBlood.Size = new System.Drawing.Size(103, 33);
             this.cbExtBlood.TabIndex = 1;
             this.cbExtBlood.Text = "Blood";
             this.cbExtBlood.UseVisualStyleBackColor = true;
@@ -701,9 +651,9 @@
             // cbFastCPU
             // 
             this.cbFastCPU.AutoSize = true;
-            this.cbFastCPU.Location = new System.Drawing.Point(3, 85);
+            this.cbFastCPU.Location = new System.Drawing.Point(3, 81);
             this.cbFastCPU.Name = "cbFastCPU";
-            this.cbFastCPU.Size = new System.Drawing.Size(257, 35);
+            this.cbFastCPU.Size = new System.Drawing.Size(221, 33);
             this.cbFastCPU.TabIndex = 2;
             this.cbFastCPU.Text = "Faster CPU turns";
             this.cbFastCPU.UseVisualStyleBackColor = true;
@@ -714,10 +664,10 @@
             this.lblRenderer.AutoSize = true;
             this.lblRenderer.BackColor = System.Drawing.Color.Transparent;
             this.lblRenderer.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRenderer.Location = new System.Drawing.Point(42, 314);
+            this.lblRenderer.Location = new System.Drawing.Point(37, 372);
             this.lblRenderer.Margin = new System.Windows.Forms.Padding(3, 1, 3, 3);
             this.lblRenderer.Name = "lblRenderer";
-            this.lblRenderer.Size = new System.Drawing.Size(135, 31);
+            this.lblRenderer.Size = new System.Drawing.Size(123, 29);
             this.lblRenderer.TabIndex = 6;
             this.lblRenderer.Text = "Renderer";
             // 
@@ -727,9 +677,9 @@
             this.flwRenderer.BackColor = System.Drawing.Color.Transparent;
             this.flwRenderer.Controls.Add(this.rbRenderOGL);
             this.flwRenderer.Controls.Add(this.rbRenderD3D9);
-            this.flwRenderer.Location = new System.Drawing.Point(183, 310);
+            this.flwRenderer.Location = new System.Drawing.Point(166, 368);
             this.flwRenderer.Name = "flwRenderer";
-            this.flwRenderer.Size = new System.Drawing.Size(333, 41);
+            this.flwRenderer.Size = new System.Drawing.Size(291, 39);
             this.flwRenderer.TabIndex = 6;
             // 
             // rbRenderOGL
@@ -739,7 +689,7 @@
             this.rbRenderOGL.Checked = true;
             this.rbRenderOGL.Location = new System.Drawing.Point(3, 3);
             this.rbRenderOGL.Name = "rbRenderOGL";
-            this.rbRenderOGL.Size = new System.Drawing.Size(147, 35);
+            this.rbRenderOGL.Size = new System.Drawing.Size(129, 33);
             this.rbRenderOGL.TabIndex = 0;
             this.rbRenderOGL.TabStop = true;
             this.rbRenderOGL.Text = "OpenGL";
@@ -749,32 +699,69 @@
             // 
             this.rbRenderD3D9.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbRenderD3D9.AutoSize = true;
-            this.rbRenderD3D9.Location = new System.Drawing.Point(156, 3);
+            this.rbRenderD3D9.Location = new System.Drawing.Point(138, 3);
             this.rbRenderD3D9.Name = "rbRenderD3D9";
-            this.rbRenderD3D9.Size = new System.Drawing.Size(174, 35);
+            this.rbRenderD3D9.Size = new System.Drawing.Size(150, 33);
             this.rbRenderD3D9.TabIndex = 1;
             this.rbRenderD3D9.Text = "Direct3D 9";
             this.rbRenderD3D9.UseVisualStyleBackColor = true;
+            // 
+            // lblShader
+            // 
+            this.lblShader.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblShader.AutoSize = true;
+            this.lblShader.BackColor = System.Drawing.Color.Transparent;
+            this.lblShader.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblShader.Location = new System.Drawing.Point(63, 534);
+            this.lblShader.Margin = new System.Windows.Forms.Padding(3, 1, 3, 3);
+            this.lblShader.Name = "lblShader";
+            this.lblShader.Size = new System.Drawing.Size(97, 29);
+            this.lblShader.TabIndex = 8;
+            this.lblShader.Text = "Shader";
+            // 
+            // flwShader
+            // 
+            this.flwShader.AutoSize = true;
+            this.flwShader.BackColor = System.Drawing.Color.Transparent;
+            this.flwShader.Controls.Add(this.rbShaderBC);
+            this.flwShader.Controls.Add(this.rbShaderNN);
+            this.flwShader.Location = new System.Drawing.Point(166, 530);
+            this.flwShader.Name = "flwShader";
+            this.flwShader.Size = new System.Drawing.Size(249, 39);
+            this.flwShader.TabIndex = 8;
+            // 
+            // rbShaderBC
+            // 
+            this.rbShaderBC.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.rbShaderBC.AutoSize = true;
+            this.rbShaderBC.Checked = true;
+            this.rbShaderBC.Location = new System.Drawing.Point(3, 3);
+            this.rbShaderBC.Name = "rbShaderBC";
+            this.rbShaderBC.Size = new System.Drawing.Size(121, 33);
+            this.rbShaderBC.TabIndex = 0;
+            this.rbShaderBC.TabStop = true;
+            this.rbShaderBC.Text = "Smooth";
+            this.rbShaderBC.UseVisualStyleBackColor = true;
+            // 
+            // rbShaderNN
+            // 
+            this.rbShaderNN.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.rbShaderNN.AutoSize = true;
+            this.rbShaderNN.Location = new System.Drawing.Point(130, 3);
+            this.rbShaderNN.Name = "rbShaderNN";
+            this.rbShaderNN.Size = new System.Drawing.Size(116, 33);
+            this.rbShaderNN.TabIndex = 1;
+            this.rbShaderNN.Text = "Classic";
+            this.rbShaderNN.UseVisualStyleBackColor = true;
             // 
             // timerProcess
             // 
             this.timerProcess.Interval = 2000;
             this.timerProcess.Tick += new System.EventHandler(this.timerProcess_Tick);
             // 
-            // cbZoomUI
-            // 
-            this.cbZoomUI.AutoSize = true;
-            this.cbZoomUI.Location = new System.Drawing.Point(3, 126);
-            this.cbZoomUI.Name = "cbZoomUI";
-            this.cbZoomUI.Size = new System.Drawing.Size(293, 35);
-            this.cbZoomUI.TabIndex = 3;
-            this.cbZoomUI.Text = "Hold Ctrl to Zoom UI";
-            this.cbZoomUI.UseVisualStyleBackColor = true;
-            this.cbZoomUI.CheckedChanged += new System.EventHandler(this.cbZoomUI_CheckedChanged);
-            // 
             // Main
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(16F, 31F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -805,12 +792,12 @@
             this.flwResCavern.PerformLayout();
             this.flwRes.ResumeLayout(false);
             this.flwRes.PerformLayout();
-            this.flwShader.ResumeLayout(false);
-            this.flwShader.PerformLayout();
             this.flwExtended.ResumeLayout(false);
             this.flwExtended.PerformLayout();
             this.flwRenderer.ResumeLayout(false);
             this.flwRenderer.PerformLayout();
+            this.flwShader.ResumeLayout(false);
+            this.flwShader.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -869,7 +856,6 @@
         private System.Windows.Forms.RadioButton rbRenderOGL;
         private System.Windows.Forms.RadioButton rbRenderD3D9;
         private System.Windows.Forms.CheckBox cbFastCPU;
-        private System.Windows.Forms.CheckBox cbZoomUI;
     }
 }
 

@@ -26,20 +26,20 @@ namespace Worms2_Settings
                 return;
             }
             if (args.Length > 0 && args[0] == "/setrec") {
-                int setWidth, setHeight, setWidthCavern, setHeightCavern;
+                int setWidthOpen, setHeightOpen, setWidthCavern, setHeightCavern;
                 var screen = GetDisplayResolution();
                 screenRes.width = screen.Width;
                 screenRes.height = screen.Height;
                 
                 if (screenRes.height >= 1080) {
-                    setHeight = 1080;
+                    setHeightOpen = 1080;
                     float numMultiplier = (float)screenRes.height / 1080f;
                     //Calculate width to match an upscaled height of 1080 (rounds down any decimals)
-                    setWidth = (int)(screenRes.width / numMultiplier);
+                    setWidthOpen = (int)(screenRes.width / numMultiplier);
                 }
                 else {
-                    setWidth = screenRes.width;
-                    setHeight = screenRes.height;
+                    setWidthOpen = screenRes.width;
+                    setHeightOpen = screenRes.height;
                 }
                 if (screenRes.height >= 854) {
                     float numMultiplier = (float)screenRes.height / 854f;
@@ -63,12 +63,12 @@ namespace Worms2_Settings
                 //Create files
                 Encoding UTF8withoutBOM = new UTF8Encoding(false);
                 var parser = new FileIniDataParser();
-                data.Res = parser.ReadFile(ini.Res);
-                data.Res["Resolution"]["ScreenWidth"] = setWidth.ToString();
-                data.Res["Resolution"]["ScreenHeight"] = setHeight.ToString();
-                data.Res["Resolution"]["CavernScreenWidth"] = setWidthCavern.ToString();
-                data.Res["Resolution"]["CavernScreenHeight"] = setHeightCavern.ToString();
-                parser.WriteFile(ini.Res, data.Res, UTF8withoutBOM);
+                data.W2R = parser.ReadFile(ini.W2R);
+                data.W2R["Display"]["OpenWidth"] = setWidthOpen.ToString();
+                data.W2R["Display"]["OpenHeight"] = setHeightOpen.ToString();
+                data.W2R["Display"]["CavernWidth"] = setWidthCavern.ToString();
+                data.W2R["Display"]["CavernHeight"] = setHeightCavern.ToString();
+                parser.WriteFile(ini.W2R, data.W2R, UTF8withoutBOM);
                 return;
             }
 

@@ -29,17 +29,15 @@ namespace Worms2_Settings
             public static int width, height;
         }
         public static class dll{
-            public static string Res = "wkReSolution.dll";
-            public static string CNC = "ddraw.dll";
+            public static string W2R = "ddraw.dll";
             public static string EO = "wkExtendedOptions.dll";
         }
         public static class ini{
-            public static string Res = "ReSolution.ini";
-            public static string CNC = "ddraw.ini";
+            public static string W2R = "render.ini";
             public static string EO = "ExtendedOptions.ini";
         }
         public static class data{
-            public static IniData Res,CNC,EO;
+            public static IniData W2R,EO;
         }
 
         #region DisplayResolution
@@ -143,7 +141,7 @@ namespace Worms2_Settings
             }
             
             //Translation variables
-            string strSettings, strDisplay, strResolution, strRecommended, strOpen, strCavern, strWidth, strHeight, strMode, strModeWindowed, strModeFullscreen, strModeBorderless, strShader, strShaderSmooth, strShaderClassic, strVsync, strZoom, strZoomUI, strMouseSW, strKeyboard, strTouchscreen, strSave, strAudio, strApplications, strVolume, strSoundbank, strGame, strExtendedChat, /*strBackflip,*/ strBlood, strFastCPU;
+            string strSettings, strDisplay, strResolution, strRecommended, strOpen, strCavern, strWidth, strHeight, strMode, strModeWindowed, strModeFullscreen, strModeBorderless, strShader, strShaderSmooth, strShaderClassic, strVsync, strZoom, strMouseSW, strKeyboard, strTouchscreen, strSave, strAudio, strApplications, strVolume, strSoundbank, strGame, strExtendedChat, /*strBackflip,*/ strBlood, strFastCPU;
             strVsync = "V-Sync";
             strShader = "Shader";
             strSoundbank = "SoundBank";
@@ -165,7 +163,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Vyhlazený";
                     strShaderClassic = "Klasický";
                     strZoom = "Přiblížení";
-                    strZoomUI = "Podrž Ctrl pro přiblížení rozhraní";
                     strMouseSW = "Skrolováním kolečkem myši";
                     strKeyboard = "Klávesnicí";
                     strTouchscreen = "Dotykem obrazovky";
@@ -197,7 +194,6 @@ namespace Worms2_Settings
                     strShaderClassic = "Klassisch";
                     strVsync = "Bildschirmsynchronisation";
                     strZoom = "Zoomen";
-                    strZoomUI = "UI-Zoom (Strg gedrückt halten)";
                     strMouseSW = "Mäusen mit Drehrad";
                     strKeyboard = "Tastatur";
                     strTouchscreen = "Berührungsbildschirm";
@@ -228,7 +224,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Suavizado";
                     strShaderClassic = "Clásico";
                     strZoom = "Zoom";
-                    strZoomUI = "Zoom de la interfaz (Mantén Ctrl pulsado)";
                     strMouseSW = "Rueda de desplazamiento";
                     strKeyboard = "Teclado";
                     strTouchscreen = "Pantalla Táctil";
@@ -259,7 +254,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Suavizado";
                     strShaderClassic = "Clásico";
                     strZoom = "Zoom";
-                    strZoomUI = "Zoom de la interfaz (Mantén Ctrl presionado)";
                     strMouseSW = "Rueda de desplazamiento";
                     strKeyboard = "Teclado";
                     strTouchscreen = "Pantalla Táctil";
@@ -290,7 +284,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Lissé";
                     strShaderClassic = "Classique";
                     strZoom = "Zoom";
-                    strZoomUI = "Zoom de l’interface (Maintenir Ctrl)";
                     strMouseSW = "Molette de souris";
                     strKeyboard = "Clavier";
                     strTouchscreen = "Écran tactile";
@@ -322,7 +315,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Mýkt";
                     strShaderClassic = "Upprunalegt";
                     strZoom = "Aðdráttur";
-                    strZoomUI = "Stækka viðmót (Halda inni Ctrl-hnappi)";
                     strMouseSW = "Músarhjól";
                     strKeyboard = "Lyklaborð";
                     strTouchscreen = "Snertiskjár";
@@ -352,7 +344,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Smussato";
                     strShaderClassic = "Classico";
                     strZoom = "Zoom";
-                    strZoomUI = "Zoom dell'interfaccia (Tieni premuto Ctrl)";
                     strMouseSW = "Rotella scorrimento mouse";
                     strKeyboard = "Tastiera";
                     strTouchscreen = "Touch screen";
@@ -383,7 +374,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Vloeiend";
                     strShaderClassic = "Klassiek";
                     strZoom = "Zoom";
-                    strZoomUI = "Interfacezoom (Houd Ctrl ingedrukt)";
                     strMouseSW = "Scrollwieltje";
                     strKeyboard = "Toetsenbord";
                     strTouchscreen = "Aanraakscherm";
@@ -415,7 +405,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Wygładzony";
                     strShaderClassic = "Klasyczny";
                     strZoom = "Przybliżenie";
-                    strZoomUI = "Przytrzymaj Ctrl, aby skalować rozmiar UI";
                     strMouseSW = "Rolka myszki";
                     strKeyboard = "Klawiatura";
                     strTouchscreen = "Ekran dotykowy";
@@ -447,7 +436,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Suave";
                     strShaderClassic = "Clássico";
                     strZoom = "Zoom";
-                    strZoomUI = "Ampliar Interface (Segurar Tecla Ctrl)";
                     strMouseSW = "Roda do Rato";
                     strKeyboard = "Teclado";
                     strTouchscreen = "Ecrã tátil";
@@ -479,7 +467,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Suave";
                     strShaderClassic = "Clássico";
                     strZoom = "Zoom";
-                    strZoomUI = "Ampliar Interface (Segurar Tecla Ctrl)";
                     strMouseSW = "Roda do Mouse";
                     strKeyboard = "Teclado";
                     strTouchscreen = "Tela tátil";
@@ -512,7 +499,6 @@ namespace Worms2_Settings
                     strShaderClassic = "Классический";
                     strVsync = "Вертикальная синхронизация";
                     strZoom = "давать крупный план";
-                    strZoomUI = "Масштаб интерфейса (Удерживайте Ctrl)";
                     strMouseSW = "колесом прокрутки";
                     strKeyboard = "Клавиатура";
                     strTouchscreen = "Сенсорный экран";
@@ -543,7 +529,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Utjämnad";
                     strShaderClassic = "Klassisk";
                     strZoom = "Zoom";
-                    strZoomUI = "Gränssnittszoom (Håll Ctrl)";
                     strMouseSW = "Skrollhjul";
                     strKeyboard = "Tangentbord";
                     strTouchscreen = "Pekskärm";
@@ -575,7 +560,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "平滑";
                     strShaderClassic = "经典";
                     strZoom = "缩放";
-                    strZoomUI = "按住Ctrl键缩放界面";
                     strMouseSW = "鼠标滚轮";
                     strKeyboard = "键盘";
                     strTouchscreen = "触摸屏";
@@ -607,7 +591,6 @@ namespace Worms2_Settings
                     strShaderSmooth = "Smooth";
                     strShaderClassic = "Original";
                     strZoom = "Zoom";
-                    strZoomUI = "Hold Ctrl to Zoom UI";
                     strMouseSW = "Mouse scroll wheel";
                     strKeyboard = "Keyboard";
                     strTouchscreen = "Touchscreen";
@@ -647,7 +630,6 @@ namespace Worms2_Settings
             cbZoomMouse.Text = strMouseSW;
             cbZoomKeyboard.Text = strKeyboard;
             cbZoomTouch.Text = strTouchscreen;
-            cbZoomUI.Text = strZoomUI;
             btnSave.Text = strSave;
             lblHeadingAudio.Text = strAudio;
             lblApplications.Text = strApplications;
@@ -694,7 +676,7 @@ namespace Worms2_Settings
 
             try {
                 //Check for all required files
-                if (!File.Exists(dll.Res) || !File.Exists(ini.Res) || !File.Exists(dll.CNC) || !File.Exists(ini.CNC)) {
+                if (!File.Exists(dll.W2R) || !File.Exists(ini.W2R)) {
                     showError(errFilesMissing, true, false);
                 }
                 else {
@@ -710,50 +692,46 @@ namespace Worms2_Settings
                     config.SkipInvalidLines = true;
                     config.AllowDuplicateKeys = true;
                     config.AllowDuplicateSections = true;
-                    data.Res = parser.ReadFile(ini.Res);
-                    data.CNC = parser.ReadFile(ini.CNC);
+                    data.W2R = parser.ReadFile(ini.W2R);
 
                     //Get current values
-                    int settingWidth = iniInt(data.Res["Resolution"]["ScreenWidth"]);
-                    int settingHeight = iniInt(data.Res["Resolution"]["ScreenHeight"]);
-                    if (settingWidth == 0) {
-                        settingWidth = screenRes.width;
+                    int settingWidthOpen = iniInt(data.W2R["Display"]["OpenWidth"]);
+                    int settingHeightOpen = iniInt(data.W2R["Display"]["OpenHeight"]);
+                    if (settingWidthOpen == 0) {
+                        settingWidthOpen = screenRes.width;
                     }
-                    if (settingHeight == 0) {
-                        settingHeight = screenRes.height;
+                    if (settingHeightOpen == 0) {
+                        settingHeightOpen = screenRes.height;
                     }
-                    txtWidthOpen.Text = settingWidth.ToString();
-                    txtHeightOpen.Text = settingHeight.ToString();
+                    txtWidthOpen.Text = settingWidthOpen.ToString();
+                    txtHeightOpen.Text = settingHeightOpen.ToString();
 
-                    int settingWidthCavern = iniInt(data.Res["Resolution"]["CavernScreenWidth"]);
-                    int settingHeightCavern = iniInt(data.Res["Resolution"]["CavernScreenHeight"]);
+                    int settingWidthCavern = iniInt(data.W2R["Display"]["CavernWidth"]);
+                    int settingHeightCavern = iniInt(data.W2R["Display"]["CavernHeight"]);
                     if (settingWidthCavern == 0) {
-                        settingWidthCavern = settingWidth;
+                        settingWidthCavern = settingWidthOpen;
                     }
                     if (settingHeightCavern == 0) {
-                        settingHeightCavern = settingHeight;
+                        settingHeightCavern = settingHeightOpen;
                     }
                     txtWidthCavern.Text = settingWidthCavern.ToString();
                     txtHeightCavern.Text = settingHeightCavern.ToString();
 
-                    if (settingWidth == 1920 && settingHeight == 1080 && settingWidthCavern == 1518 && settingHeightCavern == 854) {
+                    if (settingWidthOpen == 1920 && settingHeightOpen == 1080 && settingWidthCavern == 1518 && settingHeightCavern == 854) {
                         cbRecommended.Checked = true;
                     }
-                    string settingFullscreen = iniStr(data.CNC["ddraw"]["fullscreen"]);
-                    string settingWindowed = iniStr(data.CNC["ddraw"]["windowed"]);
-                    string settingVsync = iniStr(data.CNC["ddraw"]["vsync"]);
-                    string settingShader = iniStr(data.CNC["ddraw"]["shader"]);
-                    string settingRenderer = iniStr(data.CNC["ddraw"]["renderer"]);
-                    if (settingFullscreen == "true") {
-                        if (settingWindowed == "true") {
-                            rbDisplayBorderless.Checked = true;
-                        }
-                        else {
-                            rbDisplayFullscreen.Checked = true;
-                        }
+                    string settingDisplayMode = iniStr(data.W2R["Display"]["DisplayMode"]);
+                    string settingVsync = iniStr(data.W2R["Display"]["VSync"]);
+                    string settingShader = iniStr(data.W2R["Display"]["TextureFilter"]);
+                    string settingRenderer = iniStr(data.W2R["Display"]["Renderer"]);
+                    if (settingDisplayMode == "fullscreen"){
+                        rbDisplayFullscreen.Checked = true;
                     }
-                    else {
+                    else if (settingDisplayMode == "windowed"){
                         rbDisplayWindowed.Checked = true;
+                    }
+                    else{
+                        rbDisplayBorderless.Checked = true;
                     }
                     if (settingVsync == "true") {
                         cbVsync.Checked = true;
@@ -770,16 +748,14 @@ namespace Worms2_Settings
                     else {
                         rbRenderOGL.Checked = true;
                     }
-                    int settingZoomEnable = iniInt(data.Res["Zooming"]["Enable"]);
+                    int settingZoomEnable = iniInt(data.W2R["Zoom"]["Enable"]);
                     if (settingZoomEnable == 1) {
-                        int settingZoomMouse = iniInt(data.Res["Zooming"]["UseMouseWheel"]);
-                        int settingZoomKeyboard = iniInt(data.Res["Zooming"]["UseKeyboardZoom"]);
-                        int settingZoomTouch = iniInt(data.Res["Zooming"]["UseTouchscreenZoom"]);
-                        int settingZoomUI = iniInt(data.Res["Zooming"]["SeparateUI"]);
+                        int settingZoomMouse = iniInt(data.W2R["Zoom"]["MouseWheel"]);
+                        int settingZoomKeyboard = iniInt(data.W2R["Zoom"]["Keyboard"]);
+                        int settingZoomTouch = iniInt(data.W2R["Zoom"]["Touchscreen"]);
                         if (settingZoomMouse == 1) { cbZoomMouse.Checked = true; }
                         if (settingZoomKeyboard == 1) { cbZoomKeyboard.Checked = true; }
                         if (settingZoomTouch == 1) { cbZoomTouch.Checked = true; }
-                        if (settingZoomUI == 1) { cbZoomUI.Checked = true; }
                     }
 
                     if (!File.Exists(dll.EO)) {
@@ -917,79 +893,63 @@ namespace Worms2_Settings
 
                 string setCheckbox(bool value) => value ? "1" : "0";
                 var parser = new FileIniDataParser();
-                //ReSolution.ini
-                //[Resolution]
-                data.Res["Resolution"]["ScreenWidth"] = txtWidthOpen.Text;
-                data.Res["Resolution"]["ScreenHeight"] = txtHeightOpen.Text;
-                data.Res["Resolution"]["CavernScreenWidth"] = txtWidthCavern.Text;
-                data.Res["Resolution"]["CavernScreenHeight"] = txtHeightCavern.Text;
-                
-                //[Resizing]
-                data.Res["Resizing"]["ProgressiveUpdate"] = "0";
-                data.Res["Resizing"]["Enable"] = "0";
-                data.Res["Resizing"]["AltEnter"] = "0";
+                //render.ini
+                //[Display]
+                data.W2R["Display"]["OpenWidth"] = txtWidthOpen.Text;
+                data.W2R["Display"]["OpenHeight"] = txtHeightOpen.Text;
+                data.W2R["Display"]["CavernWidth"] = txtWidthCavern.Text;
+                data.W2R["Display"]["CavernHeight"] = txtHeightCavern.Text;
 
-                //ddraw.ini
                 if (rbDisplayWindowed.Checked) {
-                    data.CNC["ddraw"]["fullscreen"] = "false";
-                    data.CNC["ddraw"]["windowed"] = "true";
-                    data.CNC["ddraw"]["toggle_borderless"] = "true";
-                    data.CNC["ddraw"]["toggle_upscaled"] = "false";
+                    data.W2R["Display"]["DisplayMode"] = "windowed";
                 }
                 else if (rbDisplayFullscreen.Checked) {
-                    data.CNC["ddraw"]["fullscreen"] = "true";
-                    data.CNC["ddraw"]["windowed"] = "false";
-                    data.CNC["ddraw"]["toggle_borderless"] = "false";
-                    data.CNC["ddraw"]["toggle_upscaled"] = "true";
+                    data.W2R["Display"]["DisplayMode"] = "fullscreen";
                 }
                 else if (rbDisplayBorderless.Checked) {
-                    data.CNC["ddraw"]["fullscreen"] = "true";
-                    data.CNC["ddraw"]["windowed"] = "true";
-                    data.CNC["ddraw"]["toggle_borderless"] = "true";
-                    data.CNC["ddraw"]["toggle_upscaled"] = "false";
+                    data.W2R["Display"]["DisplayMode"] = "borderless";
                 }
+
                 if (cbVsync.Checked) {
-                    data.CNC["ddraw"]["vsync"] = "true";
+                    data.W2R["Display"]["VSync"] = "1";
                 }
                 else {
-                    data.CNC["ddraw"]["vsync"] = "false";
+                    data.W2R["Display"]["VSync"] = "0";
                 }
-                if (rbShaderNN.Checked) {
-                    data.CNC["ddraw"]["shader"] = "Nearest neighbor";
-                }
-                else {
-                    data.CNC["ddraw"]["shader"] = "Bicubic";
-                }
+
                 if (rbRenderD3D9.Checked) {
-                    data.CNC["ddraw"]["renderer"] = "direct3d9";
+                    data.W2R["Display"]["Renderer"] = "direct3d9";
                 }
                 else {
-                    data.CNC["ddraw"]["renderer"] = "opengl";
+                    data.W2R["Display"]["Renderer"] = "opengl";
                 }
-                if (cbZoomUI.Checked) {
-                    data.CNC["ddraw"]["vhack"] = "false";
-                }
-                else {
-                    data.CNC["ddraw"]["vhack"] = "true";
-                }
-                parser.WriteFile(ini.CNC, data.CNC, UTF8withoutBOM);
-                
-                //[Zooming]
-                if (!cbZoomMouse.Checked && !cbZoomKeyboard.Checked && !cbZoomTouch.Checked && !cbZoomUI.Checked) {
-                    data.Res["Zooming"]["Enable"] = "0";
-                    data.Res["Zooming"]["UseMouseWheel"] = "0";
-                    data.Res["Zooming"]["UseKeyboardZoom"] = "0";
-                    data.Res["Zooming"]["UseTouchscreenZoom"] = "0";
-                    data.Res["Zooming"]["SeparateUI"] = "0";
+
+                //[Enhance]
+                if (rbShaderNN.Checked) {
+                    data.W2R["Enhance"]["TextureFilter"] = "nearest";
+                    data.W2R["Enhance"]["SmoothSkyGradient"] = "0";
                 }
                 else {
-                    data.Res["Zooming"]["Enable"] = "1";
-                    data.Res["Zooming"]["UseMouseWheel"] = setCheckbox(cbZoomMouse.Checked);
-                    data.Res["Zooming"]["UseKeyboardZoom"] = setCheckbox(cbZoomKeyboard.Checked);
-                    data.Res["Zooming"]["UseTouchscreenZoom"] = setCheckbox(cbZoomTouch.Checked);
-                    data.Res["Zooming"]["SeparateUI"] = setCheckbox(cbZoomUI.Checked);
+                    data.W2R["Enhance"]["TextureFilter"] = "bicubic";
+                    data.W2R["Enhance"]["SmoothSkyGradient"] = "1";
                 }
-                parser.WriteFile(ini.Res, data.Res, UTF8withoutBOM);
+
+                //[Zoom]
+                if (!cbZoomMouse.Checked && !cbZoomKeyboard.Checked && !cbZoomTouch.Checked)
+                {
+                    data.W2R["Zoom"]["Enable"] = "0";
+                    data.W2R["Zoom"]["MouseWheel"] = "0";
+                    data.W2R["Zoom"]["Keyboard"] = "0";
+                    data.W2R["Zoom"]["Touchscreen"] = "0";
+                }
+                else
+                {
+                    data.W2R["Zoom"]["Enable"] = "1";
+                    data.W2R["Zoom"]["MouseWheel"] = setCheckbox(cbZoomMouse.Checked);
+                    data.W2R["Zoom"]["Keyboard"] = setCheckbox(cbZoomKeyboard.Checked);
+                    data.W2R["Zoom"]["Touchscreen"] = setCheckbox(cbZoomTouch.Checked);
+                }
+                parser.WriteFile(ini.W2R, data.W2R, UTF8withoutBOM);
 
                 //ExtendedOptions.ini
                 if (flwExtended.Visible) {
@@ -1038,15 +998,5 @@ namespace Worms2_Settings
             }
         }
 
-        private void cbZoomUI_CheckedChanged(object sender, EventArgs e)
-        {
-            if (cbZoomUI.Checked) {
-                rbShaderNN.Checked = true;
-                flwShader.Enabled = false;
-            }
-            else {
-                flwShader.Enabled = true;
-            }
-        }
     }
 }
