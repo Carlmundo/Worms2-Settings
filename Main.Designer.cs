@@ -173,6 +173,7 @@
             this.rbDisplayWindowed.Text = "Windowed";
             this.rbDisplayWindowed.UseVisualStyleBackColor = true;
             this.rbDisplayWindowed.CheckedChanged += new System.EventHandler(this.controlChange);
+            this.rbDisplayWindowed.CheckedChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // rbDisplayFullscreen
             // 
@@ -185,6 +186,7 @@
             this.rbDisplayFullscreen.Text = "Fullscreen";
             this.rbDisplayFullscreen.UseVisualStyleBackColor = true;
             this.rbDisplayFullscreen.CheckedChanged += new System.EventHandler(this.controlChange);
+            this.rbDisplayFullscreen.CheckedChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // rbDisplayBorderless
             // 
@@ -199,6 +201,7 @@
             this.rbDisplayBorderless.Text = "Borderless";
             this.rbDisplayBorderless.UseVisualStyleBackColor = true;
             this.rbDisplayBorderless.CheckedChanged += new System.EventHandler(this.controlChange);
+            this.rbDisplayBorderless.CheckedChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // lblApplications
             // 
@@ -455,6 +458,7 @@
             this.txtWidthOpen.TabIndex = 1;
             this.txtWidthOpen.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtWidthOpen.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtRes_KeyPress);
+            this.txtWidthOpen.TextChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // lblHeightOpen
             // 
@@ -476,6 +480,7 @@
             this.txtHeightOpen.TabIndex = 3;
             this.txtHeightOpen.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.txtHeightOpen.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtRes_KeyPress);
+            this.txtHeightOpen.TextChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // flwResCavern
             // 
@@ -510,6 +515,7 @@
             this.txtWidthCavern.Size = new System.Drawing.Size(75, 34);
             this.txtWidthCavern.TabIndex = 1;
             this.txtWidthCavern.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtWidthCavern.TextChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // lblHeightCavern
             // 
@@ -530,6 +536,7 @@
             this.txtHeightCavern.Size = new System.Drawing.Size(75, 34);
             this.txtHeightCavern.TabIndex = 3;
             this.txtHeightCavern.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.txtHeightCavern.TextChanged += new System.EventHandler(this.recommendedSettingChanged);
             // 
             // lblResOpen
             // 

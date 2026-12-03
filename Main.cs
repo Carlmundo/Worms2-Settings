@@ -717,9 +717,6 @@ namespace Worms2_Settings
                     txtWidthCavern.Text = settingWidthCavern.ToString();
                     txtHeightCavern.Text = settingHeightCavern.ToString();
 
-                    if (settingWidthOpen == 1920 && settingHeightOpen == 1080 && settingWidthCavern == 1518 && settingHeightCavern == 854) {
-                        cbRecommended.Checked = true;
-                    }
                     string settingDisplayMode = iniStr(data.W2R["Display"]["DisplayMode"]);
                     int settingVsync = iniInt(data.W2R["Display"]["VSync"]);
                     string settingShader = iniStr(data.W2R["Enhance"]["TextureFilter"]);
@@ -786,6 +783,7 @@ namespace Worms2_Settings
                             parser.WriteFile(ini.EO, data.EO, UTF8withoutBOM);
                         }
                     }
+                    updateRecommendedCheck();
                     processCheck();
                     this.ActiveControl = lblHeadingDisplay;
                     global.ready = true;
@@ -798,50 +796,68 @@ namespace Worms2_Settings
             }
         }
 
+        public static void GetRecommendedResolutions(Size display, out Size open, out Size cavern)
+        {
+            open = display;
+            cavern = display;
+            if (display.Height >= 1080) {
+                float numMultiplier = (float)display.Height / 1080f;
+                //Calculate width to match an upscaled height of 1080 (rounds down any decimals)
+                open = new Size((int)(display.Width / numMultiplier), 1080);
+            }
+            if (display.Height >= 854) {
+                float numMultiplier = (float)display.Height / 854f;
+                //Calculate width to match an upscaled height of 854 (rounds down any decimals)
+                int intWidth = (int)(display.Width / numMultiplier);
+                if (intWidth > 1916) { //Prevent width exceeding 1916
+                    cavern = new Size(1916, (int)(854f / intWidth * 1916f));
+                }
+                else {
+                    cavern = new Size(intWidth, 854);
+                }
+            }
+        }
+
+        private void updateRecommendedCheck()
+        {
+            Size open, cavern;
+            GetRecommendedResolutions(new Size(screenRes.width, screenRes.height), out open, out cavern);
+            cbRecommended.Checked = iniInt(txtWidthOpen.Text) == open.Width
+                && iniInt(txtHeightOpen.Text) == open.Height
+                && iniInt(txtWidthCavern.Text) == cavern.Width
+                && iniInt(txtHeightCavern.Text) == cavern.Height
+                && rbDisplayBorderless.Checked;
+        }
+
+        private void recommendedSettingChanged(object sender, EventArgs e)
+        {
+            if (global.ready && (!(sender is RadioButton) || ((RadioButton)sender).Checked)) {
+                updateRecommendedCheck();
+            }
+        }
+
         private void cbRecommended_CheckedChanged(object sender, EventArgs e)
         {
             if (cbRecommended.Checked) {
-                if (screenRes.height >= 1080) {
-                    txtHeightOpen.Text = "1080";
-                    float numMultiplier = (float)screenRes.height / 1080f;
-                    //Calculate width to match an upscaled height of 1080 (rounds down any decimals)
-                    int intWidth = (int)(screenRes.width / numMultiplier);
-                    txtWidthOpen.Text = intWidth.ToString();
+                bool wasReady = global.ready;
+                global.ready = false;
+                try {
+                    Size open, cavern;
+                    GetRecommendedResolutions(new Size(screenRes.width, screenRes.height), out open, out cavern);
+                    txtWidthOpen.Text = open.Width.ToString();
+                    txtHeightOpen.Text = open.Height.ToString();
+                    txtWidthCavern.Text = cavern.Width.ToString();
+                    txtHeightCavern.Text = cavern.Height.ToString();
+                    rbDisplayBorderless.Checked = true;
                 }
-                else {
-                    txtWidthOpen.Text = screenRes.width.ToString();
-                    txtHeightOpen.Text = screenRes.height.ToString();
+                finally {
+                    global.ready = wasReady;
                 }
-                if (screenRes.height >= 854) {
-                    float numMultiplier = (float)screenRes.height / 854f;
-                    //Calculate width to match an upscaled height of 854 (rounds down any decimals)
-                    int intWidth = (int)(screenRes.width / numMultiplier);
-                    if (intWidth > 1916) { //Prevent width exceeding 1916
-                        int intHeight = (int)(854f / intWidth * 1916f);
-                        txtWidthCavern.Text = "1916";
-                        txtHeightCavern.Text = intHeight.ToString();
-                    }
-                    else {
-                        txtWidthCavern.Text = intWidth.ToString();
-                        txtHeightCavern.Text = "854";
-                    }
-                }
-                else {
-                    txtWidthCavern.Text = screenRes.width.ToString();
-                    txtHeightCavern.Text = screenRes.height.ToString();
-                }
-                txtWidthOpen.Enabled = false;
-                txtHeightOpen.Enabled = false;
-                txtWidthCavern.Enabled = false;
-                txtHeightCavern.Enabled = false;
-                rbDisplayBorderless.Checked = true;
             }
-            else {
-                txtWidthOpen.Enabled = true;
-                txtHeightOpen.Enabled = true;
-                txtWidthCavern.Enabled = true;
-                txtHeightCavern.Enabled = true;
-            }
+            txtWidthOpen.Enabled = !cbRecommended.Checked;
+            txtHeightOpen.Enabled = !cbRecommended.Checked;
+            txtWidthCavern.Enabled = !cbRecommended.Checked;
+            txtHeightCavern.Enabled = !cbRecommended.Checked;
         }
 
         private void timerProcess_Tick(object sender, EventArgs e)
