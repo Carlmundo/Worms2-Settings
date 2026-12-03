@@ -721,8 +721,8 @@ namespace Worms2_Settings
                         cbRecommended.Checked = true;
                     }
                     string settingDisplayMode = iniStr(data.W2R["Display"]["DisplayMode"]);
-                    string settingVsync = iniStr(data.W2R["Display"]["VSync"]);
-                    string settingShader = iniStr(data.W2R["Display"]["TextureFilter"]);
+                    int settingVsync = iniInt(data.W2R["Display"]["VSync"]);
+                    string settingShader = iniStr(data.W2R["Enhance"]["TextureFilter"]);
                     string settingRenderer = iniStr(data.W2R["Display"]["Renderer"]);
                     if (settingDisplayMode == "fullscreen"){
                         rbDisplayFullscreen.Checked = true;
@@ -733,10 +733,10 @@ namespace Worms2_Settings
                     else{
                         rbDisplayBorderless.Checked = true;
                     }
-                    if (settingVsync == "true") {
+                    if (settingVsync == 1) {
                         cbVsync.Checked = true;
                     }
-                    if (settingShader == "Nearest neighbor") {
+                    if (settingShader == "nearest") {
                         rbShaderNN.Checked = true;
                     }
                     else {
