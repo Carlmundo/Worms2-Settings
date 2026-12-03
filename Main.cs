@@ -18,8 +18,6 @@ namespace Worms2_Settings
         }
 
         public static class global{
-            //Wrapper
-            public static string Wrapper = "";
             //Ready var
             public static bool ready = false;
             //Set sound effects
@@ -696,10 +694,7 @@ namespace Worms2_Settings
 
             try {
                 //Check for all required files
-                if (File.Exists(dll.Res) && File.Exists(ini.Res) && File.Exists(dll.CNC) && File.Exists(ini.CNC)) {
-                    global.Wrapper = "cnc-ddraw";
-                }
-                if (global.Wrapper == "") { //Show error if a Wrapper could not be established
+                if (!File.Exists(dll.Res) || !File.Exists(ini.Res) || !File.Exists(dll.CNC) || !File.Exists(ini.CNC)) {
                     showError(errFilesMissing, true, false);
                 }
                 else {
@@ -730,54 +725,50 @@ namespace Worms2_Settings
                     txtWidthOpen.Text = settingWidth.ToString();
                     txtHeightOpen.Text = settingHeight.ToString();
 
-                    if (global.Wrapper == "cnc-ddraw") {
-                        selectedCNC();
+                    int settingWidthCavern = iniInt(data.Res["Resolution"]["CavernScreenWidth"]);
+                    int settingHeightCavern = iniInt(data.Res["Resolution"]["CavernScreenHeight"]);
+                    if (settingWidthCavern == 0) {
+                        settingWidthCavern = settingWidth;
+                    }
+                    if (settingHeightCavern == 0) {
+                        settingHeightCavern = settingHeight;
+                    }
+                    txtWidthCavern.Text = settingWidthCavern.ToString();
+                    txtHeightCavern.Text = settingHeightCavern.ToString();
 
-                        int settingWidthCavern = iniInt(data.Res["Resolution"]["CavernScreenWidth"]);
-                        int settingHeightCavern = iniInt(data.Res["Resolution"]["CavernScreenHeight"]);
-                        if (settingWidthCavern == 0) {
-                            settingWidthCavern = settingWidth;
-                        }
-                        if (settingHeightCavern == 0) {
-                            settingHeightCavern = settingHeight;
-                        }
-                        txtWidthCavern.Text = settingWidthCavern.ToString();
-                        txtHeightCavern.Text = settingHeightCavern.ToString();
-
-                        if (settingWidth == 1920 && settingHeight == 1080 && settingWidthCavern == 1518 && settingHeightCavern == 854) {
-                            cbRecommended.Checked = true;
-                        }
-                        string settingFullscreen = iniStr(data.CNC["ddraw"]["fullscreen"]);
-                        string settingWindowed = iniStr(data.CNC["ddraw"]["windowed"]);
-                        string settingVsync = iniStr(data.CNC["ddraw"]["vsync"]);
-                        string settingShader = iniStr(data.CNC["ddraw"]["shader"]);
-                        string settingRenderer = iniStr(data.CNC["ddraw"]["renderer"]);
-                        if (settingFullscreen == "true") {
-                            if (settingWindowed == "true") {
-                                rbDisplayBorderless.Checked = true;
-                            }
-                            else {
-                                rbDisplayFullscreen.Checked = true;
-                            }
+                    if (settingWidth == 1920 && settingHeight == 1080 && settingWidthCavern == 1518 && settingHeightCavern == 854) {
+                        cbRecommended.Checked = true;
+                    }
+                    string settingFullscreen = iniStr(data.CNC["ddraw"]["fullscreen"]);
+                    string settingWindowed = iniStr(data.CNC["ddraw"]["windowed"]);
+                    string settingVsync = iniStr(data.CNC["ddraw"]["vsync"]);
+                    string settingShader = iniStr(data.CNC["ddraw"]["shader"]);
+                    string settingRenderer = iniStr(data.CNC["ddraw"]["renderer"]);
+                    if (settingFullscreen == "true") {
+                        if (settingWindowed == "true") {
+                            rbDisplayBorderless.Checked = true;
                         }
                         else {
-                            rbDisplayWindowed.Checked = true;
+                            rbDisplayFullscreen.Checked = true;
                         }
-                        if (settingVsync == "true") {
-                            cbVsync.Checked = true;
-                        }
-                        if (settingShader == "Nearest neighbor") {
-                            rbShaderNN.Checked = true;
-                        }
-                        else {
-                            rbShaderBC.Checked = true;
-                        }
-                        if (settingRenderer == "direct3d9") {
-                            rbRenderD3D9.Checked = true;
-                        }
-                        else {
-                            rbRenderOGL.Checked = true;
-                        }
+                    }
+                    else {
+                        rbDisplayWindowed.Checked = true;
+                    }
+                    if (settingVsync == "true") {
+                        cbVsync.Checked = true;
+                    }
+                    if (settingShader == "Nearest neighbor") {
+                        rbShaderNN.Checked = true;
+                    }
+                    else {
+                        rbShaderBC.Checked = true;
+                    }
+                    if (settingRenderer == "direct3d9") {
+                        rbRenderD3D9.Checked = true;
+                    }
+                    else {
+                        rbRenderOGL.Checked = true;
                     }
                     int settingZoomEnable = iniInt(data.Res["Zooming"]["Enable"]);
                     if (settingZoomEnable == 1) {
@@ -831,67 +822,37 @@ namespace Worms2_Settings
             }
         }
 
-        private void selectedCNC()
-        {
-            if (global.ready) {
-                global.ready = false;
-                if (cbRecommended.Checked) {
-                    cbRecommended.Checked = false;
-                    cbRecommended.Checked = true;
-                }
-                else if (txtWidthOpen.Text == "1920" && txtHeightOpen.Text == "1080" && txtWidthCavern.Text == "1518" && txtHeightCavern.Text == "854") {
-                    cbRecommended.Checked = true;
-                }
-                else if (txtWidthCavern.Text == "" && txtHeightCavern.Text == "") {
-                    //Prevent blank entries for cavern resolution after switching
-                    string curWidthOpen = txtWidthOpen.Text;
-                    string curHeightOpen = txtHeightOpen.Text;
-                    cbRecommended.Checked = true;
-                    txtWidthOpen.Text = curWidthOpen;
-                    txtHeightOpen.Text = curHeightOpen;
-                    cbRecommended.Checked = false;
-                }
-                global.ready = true;
-            }
-        }
-
         private void cbRecommended_CheckedChanged(object sender, EventArgs e)
         {
             if (cbRecommended.Checked) {
-                if (global.Wrapper == "cnc-ddraw") {
-                    if (screenRes.height >= 1080) {
-                        txtHeightOpen.Text = "1080";
-                        float numMultiplier = (float)screenRes.height / 1080f;
-                        //Calculate width to match an upscaled height of 1080 (rounds down any decimals)
-                        int intWidth = (int)(screenRes.width / numMultiplier);
-                        txtWidthOpen.Text = intWidth.ToString();
-                    }
-                    else {
-                        txtWidthOpen.Text = screenRes.width.ToString();
-                        txtHeightOpen.Text = screenRes.height.ToString();
-                    }
-                    if (screenRes.height >= 854) {
-                        float numMultiplier = (float)screenRes.height / 854f;
-                        //Calculate width to match an upscaled height of 854 (rounds down any decimals)
-                        int intWidth = (int)(screenRes.width / numMultiplier);
-                        if (intWidth > 1916) { //Prevent width exceeding 1916
-                            int intHeight = (int)(854f / intWidth * 1916f);
-                            txtWidthCavern.Text = "1916";
-                            txtHeightCavern.Text = intHeight.ToString();
-                        }
-                        else {
-                            txtWidthCavern.Text = intWidth.ToString();
-                            txtHeightCavern.Text = "854";
-                        }
-                    }
-                    else {
-                        txtWidthCavern.Text = screenRes.width.ToString();
-                        txtHeightCavern.Text = screenRes.height.ToString();
-                    }
+                if (screenRes.height >= 1080) {
+                    txtHeightOpen.Text = "1080";
+                    float numMultiplier = (float)screenRes.height / 1080f;
+                    //Calculate width to match an upscaled height of 1080 (rounds down any decimals)
+                    int intWidth = (int)(screenRes.width / numMultiplier);
+                    txtWidthOpen.Text = intWidth.ToString();
                 }
                 else {
                     txtWidthOpen.Text = screenRes.width.ToString();
                     txtHeightOpen.Text = screenRes.height.ToString();
+                }
+                if (screenRes.height >= 854) {
+                    float numMultiplier = (float)screenRes.height / 854f;
+                    //Calculate width to match an upscaled height of 854 (rounds down any decimals)
+                    int intWidth = (int)(screenRes.width / numMultiplier);
+                    if (intWidth > 1916) { //Prevent width exceeding 1916
+                        int intHeight = (int)(854f / intWidth * 1916f);
+                        txtWidthCavern.Text = "1916";
+                        txtHeightCavern.Text = intHeight.ToString();
+                    }
+                    else {
+                        txtWidthCavern.Text = intWidth.ToString();
+                        txtHeightCavern.Text = "854";
+                    }
+                }
+                else {
+                    txtWidthCavern.Text = screenRes.width.ToString();
+                    txtHeightCavern.Text = screenRes.height.ToString();
                 }
                 txtWidthOpen.Enabled = false;
                 txtHeightOpen.Enabled = false;
@@ -942,18 +903,16 @@ namespace Worms2_Settings
                     global.ready = true;
                 }
 
-                if (flwResCavern.Visible) {
-                    removeLeadingZeroes(txtWidthCavern);
-                    removeLeadingZeroes(txtHeightCavern);
-                    txtWidthCavern.Text = txtWidthCavern.Text.Trim();
-                    txtHeightCavern.Text = txtHeightCavern.Text.Trim();
-                    //Use recommended resolution if either value is not a number
-                    if (!int.TryParse(txtWidthCavern.Text, out _) || !int.TryParse(txtHeightCavern.Text, out _)) {
-                        global.ready = false;
-                        cbRecommended.Checked = false;
-                        cbRecommended.Checked = true;
-                        global.ready = true;
-                    }
+                removeLeadingZeroes(txtWidthCavern);
+                removeLeadingZeroes(txtHeightCavern);
+                txtWidthCavern.Text = txtWidthCavern.Text.Trim();
+                txtHeightCavern.Text = txtHeightCavern.Text.Trim();
+                //Use recommended resolution if either value is not a number
+                if (!int.TryParse(txtWidthCavern.Text, out _) || !int.TryParse(txtHeightCavern.Text, out _)) {
+                    global.ready = false;
+                    cbRecommended.Checked = false;
+                    cbRecommended.Checked = true;
+                    global.ready = true;
                 }
 
                 string setCheckbox(bool value) => value ? "1" : "0";
@@ -967,57 +926,53 @@ namespace Worms2_Settings
                 
                 //[Resizing]
                 data.Res["Resizing"]["ProgressiveUpdate"] = "0";
+                data.Res["Resizing"]["Enable"] = "0";
+                data.Res["Resizing"]["AltEnter"] = "0";
 
-                if (global.Wrapper == "cnc-ddraw") {
-                    //[Resizing]
-                    data.Res["Resizing"]["Enable"] = "0";
-                    data.Res["Resizing"]["AltEnter"] = "0";
-
-                    //ddraw.ini
-                    if (rbDisplayWindowed.Checked) {
-                        data.CNC["ddraw"]["fullscreen"] = "false";
-                        data.CNC["ddraw"]["windowed"] = "true";
-                        data.CNC["ddraw"]["toggle_borderless"] = "true";
-                        data.CNC["ddraw"]["toggle_upscaled"] = "false";
-                    }
-                    else if (rbDisplayFullscreen.Checked) {
-                        data.CNC["ddraw"]["fullscreen"] = "true";
-                        data.CNC["ddraw"]["windowed"] = "false";
-                        data.CNC["ddraw"]["toggle_borderless"] = "false";
-                        data.CNC["ddraw"]["toggle_upscaled"] = "true";
-                    }
-                    else if (rbDisplayBorderless.Checked) {
-                        data.CNC["ddraw"]["fullscreen"] = "true";
-                        data.CNC["ddraw"]["windowed"] = "true";
-                        data.CNC["ddraw"]["toggle_borderless"] = "true";
-                        data.CNC["ddraw"]["toggle_upscaled"] = "false";
-                    }
-                    if (cbVsync.Checked) {
-                        data.CNC["ddraw"]["vsync"] = "true";
-                    }
-                    else {
-                        data.CNC["ddraw"]["vsync"] = "false";
-                    }
-                    if (rbShaderNN.Checked) {
-                        data.CNC["ddraw"]["shader"] = "Nearest neighbor";
-                    }
-                    else {
-                        data.CNC["ddraw"]["shader"] = "Bicubic";
-                    }
-                    if (rbRenderD3D9.Checked) {
-                        data.CNC["ddraw"]["renderer"] = "direct3d9";
-                    }
-                    else {
-                        data.CNC["ddraw"]["renderer"] = "opengl";
-                    }
-                    if (cbZoomUI.Checked) {
-                        data.CNC["ddraw"]["vhack"] = "false";
-                    }
-                    else {
-                        data.CNC["ddraw"]["vhack"] = "true";
-                    }
-                        parser.WriteFile(ini.CNC, data.CNC, UTF8withoutBOM);
+                //ddraw.ini
+                if (rbDisplayWindowed.Checked) {
+                    data.CNC["ddraw"]["fullscreen"] = "false";
+                    data.CNC["ddraw"]["windowed"] = "true";
+                    data.CNC["ddraw"]["toggle_borderless"] = "true";
+                    data.CNC["ddraw"]["toggle_upscaled"] = "false";
                 }
+                else if (rbDisplayFullscreen.Checked) {
+                    data.CNC["ddraw"]["fullscreen"] = "true";
+                    data.CNC["ddraw"]["windowed"] = "false";
+                    data.CNC["ddraw"]["toggle_borderless"] = "false";
+                    data.CNC["ddraw"]["toggle_upscaled"] = "true";
+                }
+                else if (rbDisplayBorderless.Checked) {
+                    data.CNC["ddraw"]["fullscreen"] = "true";
+                    data.CNC["ddraw"]["windowed"] = "true";
+                    data.CNC["ddraw"]["toggle_borderless"] = "true";
+                    data.CNC["ddraw"]["toggle_upscaled"] = "false";
+                }
+                if (cbVsync.Checked) {
+                    data.CNC["ddraw"]["vsync"] = "true";
+                }
+                else {
+                    data.CNC["ddraw"]["vsync"] = "false";
+                }
+                if (rbShaderNN.Checked) {
+                    data.CNC["ddraw"]["shader"] = "Nearest neighbor";
+                }
+                else {
+                    data.CNC["ddraw"]["shader"] = "Bicubic";
+                }
+                if (rbRenderD3D9.Checked) {
+                    data.CNC["ddraw"]["renderer"] = "direct3d9";
+                }
+                else {
+                    data.CNC["ddraw"]["renderer"] = "opengl";
+                }
+                if (cbZoomUI.Checked) {
+                    data.CNC["ddraw"]["vhack"] = "false";
+                }
+                else {
+                    data.CNC["ddraw"]["vhack"] = "true";
+                }
+                parser.WriteFile(ini.CNC, data.CNC, UTF8withoutBOM);
                 
                 //[Zooming]
                 if (!cbZoomMouse.Checked && !cbZoomKeyboard.Checked && !cbZoomTouch.Checked && !cbZoomUI.Checked) {
