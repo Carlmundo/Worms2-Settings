@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -13,8 +14,17 @@ namespace Worms2_Settings
 {
     public partial class Main : Form{
 
+        private readonly bool deferStartupLayout = LicenseManager.UsageMode != LicenseUsageMode.Designtime;
+
         public Main(){
+            //Batch runtime layout until the controls and settings are ready.
+            if (deferStartupLayout) {
+                SuspendLayout();
+            }
             InitializeComponent();
+            if (deferStartupLayout) {
+                tblDesign.SuspendLayout();
+            }
         }
 
         public static class global{
@@ -121,6 +131,18 @@ namespace Worms2_Settings
         }
 
         private void Main_Load(object sender, EventArgs e){
+            try {
+                loadSettings();
+            }
+            finally {
+                if (deferStartupLayout) {
+                    tblDesign.ResumeLayout(true);
+                    ResumeLayout(true);
+                }
+            }
+        }
+
+        private void loadSettings(){
             //Fix flickering
             typeof(Panel).InvokeMember("DoubleBuffered",
             BindingFlags.SetProperty | BindingFlags.Instance | BindingFlags.NonPublic,

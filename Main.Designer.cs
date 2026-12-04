@@ -783,8 +783,6 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Worms 2 Settings";
             this.Load += new System.EventHandler(this.Main_Load);
-            this.tblDesign.ResumeLayout(false);
-            this.tblDesign.PerformLayout();
             this.flwDisplay.ResumeLayout(false);
             this.flwDisplay.PerformLayout();
             this.flwZoom.ResumeLayout(false);
@@ -805,6 +803,8 @@
             this.flwRenderer.PerformLayout();
             this.flwShader.ResumeLayout(false);
             this.flwShader.PerformLayout();
+            this.tblDesign.ResumeLayout(false);
+            this.tblDesign.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
