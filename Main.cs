@@ -167,10 +167,12 @@ namespace Worms2_Settings
             strVsync = "V-Sync";
             strShader = "Shader";
             strSoundbank = "SoundBank";
+            string strRenderAuto = "Auto";
             switch (langVal) {
                 case "cs":
                     //Credit: JPEXS
                     strSettings = "Nastavení";
+                    strRenderAuto = "Automaticky";
                     strDisplay = "Zobrazení";
                     strResolution = "Rozlišení";
                     strRecommended = "Použít doporučené";
@@ -201,6 +203,7 @@ namespace Worms2_Settings
                     break;
                 case "de":
                     strSettings = "Einstellungen";
+                    strRenderAuto = "Automatisch";
                     strDisplay = "Bildschirm";
                     strResolution = "Auflösung";
                     strRecommended = "Empfohlen";
@@ -232,6 +235,7 @@ namespace Worms2_Settings
                     break;
                 case "es":
                     strSettings = "Configuraciones";
+                    strRenderAuto = "Automático";
                     strDisplay = "Pantalla";
                     strResolution = "Resolución";
                     strRecommended = "Usar parámetros recomendados";
@@ -262,6 +266,7 @@ namespace Worms2_Settings
                     break;
                 case "es-419":
                     strSettings = "Ajustes";
+                    strRenderAuto = "Automático";
                     strDisplay = "Pantalla";
                     strResolution = "Resolución";
                     strRecommended = "Usar parámetros recomendados";
@@ -292,6 +297,7 @@ namespace Worms2_Settings
                     break;
                 case "fr":
                     strSettings = "Paramètres";
+                    strRenderAuto = "Automatique";
                     strDisplay = "Écran";
                     strResolution = "Résolution";
                     strRecommended = "Recommander";
@@ -322,6 +328,7 @@ namespace Worms2_Settings
                     break;
                 case "is": //Credit: rubinho146 & friends
                     strSettings = "Stillingar";
+                    strRenderAuto = "Sjálfvirka";
                     strDisplay = "Skjár";
                     strResolution = "Upplausn";
                     strRecommended = "Nota ráðlagt";
@@ -352,6 +359,7 @@ namespace Worms2_Settings
                     break;
                 case "it":
                     strSettings = "Impostazioni";
+                    strRenderAuto = "Automatico";
                     strDisplay = "Schermo";
                     strResolution = "Risoluzione";
                     strRecommended = "Consigliato";
@@ -382,6 +390,7 @@ namespace Worms2_Settings
                     break;
                 case "nl":
                     strSettings = "Instellingen";
+                    strRenderAuto = "Automatisch";
                     strDisplay = "Scherm";
                     strResolution = "Resolutie";
                     strRecommended = "Aanbevolen";
@@ -413,6 +422,7 @@ namespace Worms2_Settings
                 case "pl":
                     //Credit: Dawid8 + darekols
                     strSettings = "Ustawienia";
+                    strRenderAuto = "Automatycznie";
                     strDisplay = "Obraz";
                     strResolution = "Rozdzielczość";
                     strRecommended = "Użyj zalecane";
@@ -444,6 +454,7 @@ namespace Worms2_Settings
                 case "pt":
                     //Credit: rubinho146
                     strSettings = "Opções";
+                    strRenderAuto = "Automático";
                     strDisplay = "Ecrã";
                     strResolution = "Resolução";
                     strRecommended = "Utilizar recomendado";
@@ -475,6 +486,7 @@ namespace Worms2_Settings
                 case "pt-br":
                     //Credit: rubinho146
                     strSettings = "Opções";
+                    strRenderAuto = "Automático";
                     strDisplay = "Tela";
                     strResolution = "Resolução";
                     strRecommended = "Usar recomendado";
@@ -505,6 +517,7 @@ namespace Worms2_Settings
                     break;
                 case "ru":
                     strSettings = "Настройки";
+                    strRenderAuto = "Автоматически";
                     strDisplay = "Экран";
                     strResolution = "Разрешение экрана";
                     strRecommended = "сове́товать";
@@ -537,6 +550,7 @@ namespace Worms2_Settings
                     break;
                 case "sv":
                     strSettings = "Inställningar";
+                    strRenderAuto = "Automatiskt";
                     strDisplay = "Skärm";
                     strResolution = "Upplösning";
                     strRecommended = "Rekommenderade";
@@ -567,6 +581,7 @@ namespace Worms2_Settings
                     break;
                 case "zh-Hans":
                     strSettings = "设置";
+                    strRenderAuto = "自动";
                     strDisplay = "显示";
                     strResolution = "分辨率";
                     strRecommended = "使用推荐设置";
@@ -632,6 +647,7 @@ namespace Worms2_Settings
             //Apply language to controls
             this.Text = strSettings;
             lblHeadingDisplay.Text = strDisplay;
+            rbRenderAuto.Text = strRenderAuto;
             lblResolution.Text = strResolution;
             cbRecommended.Text = strRecommended;
             lblResOpen.Text = strOpen;
@@ -764,8 +780,11 @@ namespace Worms2_Settings
                     if (settingRenderer == "direct3d9") {
                         rbRenderD3D9.Checked = true;
                     }
-                    else {
+                    else if (settingRenderer == "opengl") {
                         rbRenderOGL.Checked = true;
+                    }
+                    else {
+                        rbRenderAuto.Checked = true;
                     }
                     int settingZoomEnable = iniInt(data.W2R["Zoom"]["Enable"]);
                     if (settingZoomEnable == 1) {
@@ -958,8 +977,11 @@ namespace Worms2_Settings
                 if (rbRenderD3D9.Checked) {
                     data.W2R["Display"]["Renderer"] = "direct3d9";
                 }
-                else {
+                else if (rbRenderOGL.Checked) {
                     data.W2R["Display"]["Renderer"] = "opengl";
+                }
+                else {
+                    data.W2R["Display"]["Renderer"] = "auto";
                 }
 
                 //[Enhance]

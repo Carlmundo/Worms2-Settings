@@ -74,6 +74,7 @@
             this.cbFastCPU = new System.Windows.Forms.CheckBox();
             this.lblRenderer = new System.Windows.Forms.Label();
             this.flwRenderer = new System.Windows.Forms.FlowLayoutPanel();
+            this.rbRenderAuto = new System.Windows.Forms.RadioButton();
             this.rbRenderOGL = new System.Windows.Forms.RadioButton();
             this.rbRenderD3D9 = new System.Windows.Forms.RadioButton();
             this.lblShader = new System.Windows.Forms.Label();
@@ -682,23 +683,35 @@
             // 
             this.flwRenderer.AutoSize = true;
             this.flwRenderer.BackColor = System.Drawing.Color.Transparent;
+            this.flwRenderer.Controls.Add(this.rbRenderAuto);
             this.flwRenderer.Controls.Add(this.rbRenderOGL);
             this.flwRenderer.Controls.Add(this.rbRenderD3D9);
             this.flwRenderer.Location = new System.Drawing.Point(166, 52);
             this.flwRenderer.Name = "flwRenderer";
-            this.flwRenderer.Size = new System.Drawing.Size(291, 39);
+            this.flwRenderer.Size = new System.Drawing.Size(388, 39);
             this.flwRenderer.TabIndex = 1;
             // 
+            // rbRenderAuto
+            //
+            this.rbRenderAuto.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.rbRenderAuto.AutoSize = true;
+            this.rbRenderAuto.Checked = true;
+            this.rbRenderAuto.Location = new System.Drawing.Point(3, 3);
+            this.rbRenderAuto.Name = "rbRenderAuto";
+            this.rbRenderAuto.Size = new System.Drawing.Size(91, 33);
+            this.rbRenderAuto.TabIndex = 0;
+            this.rbRenderAuto.TabStop = true;
+            this.rbRenderAuto.Text = "Auto";
+            this.rbRenderAuto.UseVisualStyleBackColor = true;
+            //
             // rbRenderOGL
             // 
             this.rbRenderOGL.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbRenderOGL.AutoSize = true;
-            this.rbRenderOGL.Checked = true;
-            this.rbRenderOGL.Location = new System.Drawing.Point(3, 3);
+            this.rbRenderOGL.Location = new System.Drawing.Point(100, 3);
             this.rbRenderOGL.Name = "rbRenderOGL";
             this.rbRenderOGL.Size = new System.Drawing.Size(129, 33);
-            this.rbRenderOGL.TabIndex = 0;
-            this.rbRenderOGL.TabStop = true;
+            this.rbRenderOGL.TabIndex = 1;
             this.rbRenderOGL.Text = "OpenGL";
             this.rbRenderOGL.UseVisualStyleBackColor = true;
             // 
@@ -706,10 +719,10 @@
             // 
             this.rbRenderD3D9.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.rbRenderD3D9.AutoSize = true;
-            this.rbRenderD3D9.Location = new System.Drawing.Point(138, 3);
+            this.rbRenderD3D9.Location = new System.Drawing.Point(235, 3);
             this.rbRenderD3D9.Name = "rbRenderD3D9";
             this.rbRenderD3D9.Size = new System.Drawing.Size(150, 33);
-            this.rbRenderD3D9.TabIndex = 1;
+            this.rbRenderD3D9.TabIndex = 2;
             this.rbRenderD3D9.Text = "Direct3D 9";
             this.rbRenderD3D9.UseVisualStyleBackColor = true;
             // 
@@ -860,6 +873,7 @@
         private System.Windows.Forms.Label lblHeadingExtended;
         private System.Windows.Forms.Label lblRenderer;
         private System.Windows.Forms.FlowLayoutPanel flwRenderer;
+        private System.Windows.Forms.RadioButton rbRenderAuto;
         private System.Windows.Forms.RadioButton rbRenderOGL;
         private System.Windows.Forms.RadioButton rbRenderD3D9;
         private System.Windows.Forms.CheckBox cbFastCPU;
