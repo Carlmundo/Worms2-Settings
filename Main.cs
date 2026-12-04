@@ -733,6 +733,8 @@ namespace Worms2_Settings
                     data.W2R = parser.ReadFile(ini.W2R);
 
                     //Get current values
+                    string settingRenderer = iniStr(data.W2R["Display"]["Renderer"]);
+                    string settingDisplayMode = iniStr(data.W2R["Display"]["DisplayMode"]);
                     int settingWidthOpen = iniInt(data.W2R["Display"]["OpenWidth"]);
                     int settingHeightOpen = iniInt(data.W2R["Display"]["OpenHeight"]);
                     if (settingWidthOpen == 0) {
@@ -741,42 +743,19 @@ namespace Worms2_Settings
                     if (settingHeightOpen == 0) {
                         settingHeightOpen = screenRes.height;
                     }
-                    txtWidthOpen.Text = settingWidthOpen.ToString();
-                    txtHeightOpen.Text = settingHeightOpen.ToString();
-
                     int settingWidthCavern = iniInt(data.W2R["Display"]["CavernWidth"]);
                     int settingHeightCavern = iniInt(data.W2R["Display"]["CavernHeight"]);
-                    if (settingWidthCavern == 0) {
+                    if (settingWidthCavern == 0)
+                    {
                         settingWidthCavern = settingWidthOpen;
                     }
-                    if (settingHeightCavern == 0) {
+                    if (settingHeightCavern == 0)
+                    {
                         settingHeightCavern = settingHeightOpen;
                     }
-                    txtWidthCavern.Text = settingWidthCavern.ToString();
-                    txtHeightCavern.Text = settingHeightCavern.ToString();
-
-                    string settingDisplayMode = iniStr(data.W2R["Display"]["DisplayMode"]);
                     int settingVsync = iniInt(data.W2R["Display"]["VSync"]);
                     string settingShader = iniStr(data.W2R["Enhance"]["TextureFilter"]);
-                    string settingRenderer = iniStr(data.W2R["Display"]["Renderer"]);
-                    if (settingDisplayMode == "fullscreen"){
-                        rbDisplayFullscreen.Checked = true;
-                    }
-                    else if (settingDisplayMode == "windowed"){
-                        rbDisplayWindowed.Checked = true;
-                    }
-                    else{
-                        rbDisplayBorderless.Checked = true;
-                    }
-                    if (settingVsync == 1) {
-                        cbVsync.Checked = true;
-                    }
-                    if (settingShader == "nearest") {
-                        rbShaderNN.Checked = true;
-                    }
-                    else {
-                        rbShaderBC.Checked = true;
-                    }
+
                     if (settingRenderer == "direct3d9") {
                         rbRenderD3D9.Checked = true;
                     }
@@ -786,6 +765,29 @@ namespace Worms2_Settings
                     else {
                         rbRenderAuto.Checked = true;
                     }
+                    if (settingDisplayMode == "fullscreen") {
+                        rbDisplayFullscreen.Checked = true;
+                    }
+                    else if (settingDisplayMode == "windowed") {
+                        rbDisplayWindowed.Checked = true;
+                    }
+                    else{
+                        rbDisplayBorderless.Checked = true;
+                    }
+                    txtWidthOpen.Text = settingWidthOpen.ToString();
+                    txtHeightOpen.Text = settingHeightOpen.ToString();
+                    txtWidthCavern.Text = settingWidthCavern.ToString();
+                    txtHeightCavern.Text = settingHeightCavern.ToString();
+                    if (settingVsync == 1) {
+                        cbVsync.Checked = true;
+                    }
+                    if (settingShader == "nearest") {
+                        rbShaderNN.Checked = true;
+                    }
+                    else {
+                        rbShaderBC.Checked = true;
+                    }
+
                     int settingZoomEnable = iniInt(data.W2R["Zoom"]["Enable"]);
                     if (settingZoomEnable == 1) {
                         int settingZoomMouse = iniInt(data.W2R["Zoom"]["MouseWheel"]);
