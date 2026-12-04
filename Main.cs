@@ -14,6 +14,10 @@ namespace Worms2_Settings
 {
     public partial class Main : Form{
 
+        private static readonly string[] rendererValues = { "auto", "opengl", "direct3d9" };
+        private static readonly string[] displayModeValues = { "windowed", "fullscreen", "borderless" };
+        private static readonly string[] chatFontValues = { "default", "small", "medium", "large" };
+
         private readonly bool deferStartupLayout = LicenseManager.UsageMode != LicenseUsageMode.Designtime;
 
         public Main(){
@@ -92,15 +96,10 @@ namespace Worms2_Settings
 
         #endregion
 
-        private void showError(string error, bool disableControls, bool showAudio){
+        private void showError(string error, bool disableControls){
             if (disableControls) {
                 foreach (Control c in tblDesign.Controls) {
                     c.Enabled = false;
-                }
-                if (showAudio) {
-                    lblHeadingAudio.Enabled = true;
-                    lblApplications.Enabled = true;
-                    flwAudio.Enabled = true;
                 }
             }
             lblError.Enabled = true;
@@ -120,7 +119,7 @@ namespace Worms2_Settings
             Process[] ProcessW2 = Process.GetProcessesByName("worms2");
             if (ProcessW2.Length > 0) {
                 if (!lblError.Visible) {
-                    showError("Display settings can not be changed while the game is running.", true, true);
+                    showError("Display settings can not be changed while the game is running.", true);
                 }
             }
             else {
@@ -163,15 +162,13 @@ namespace Worms2_Settings
             }
             
             //Translation variables
-            string strSettings, strDisplay, strRenderAuto, strMode, strModeWindowed, strModeFullscreen, strModeBorderless, strResolution, strRecommended, strOpen, strWidth, strHeight, strCavern, strVsync, strShader, strShaderSmooth, strShaderClassic, strZoom, strMouseSW, strKeyboard, strTouchscreen, strGame, strExtendedChat, /*strBackflip,*/ strBlood, strFastCPU, strSave, strAudio, strApplications, strVolume, strSoundbank;
+            string strSettings, strRenderAuto, strMode, strModeWindowed, strModeFullscreen, strModeBorderless, strResolution, strRecommended, strOpen, strWidth, strHeight, strCavern, strVsync, strShader, strShaderSmooth, strShaderClassic, strSmoothMotion, strChatFontSize, strChatFontDefault, strChatFontSmall, strChatFontMedium, strChatFontLarge, strZoom, strMouseSW, strKeyboard, strTouchscreen, strGame, strExtendedChat, /*strBackflip,*/ strBlood, strFastCPU, strSave;
             strVsync = "V-Sync";
             strShader = "Shader";
-            strSoundbank = "SoundBank";
             switch (langVal) {
                 case "cs":
                     //Credit: JPEXS
                     strSettings = "Nastavení";
-                    strDisplay = "Zobrazení";
                     strRenderAuto = "Automaticky";
                     strMode = "Režim";
                     strModeWindowed = "V okně";
@@ -185,6 +182,12 @@ namespace Worms2_Settings
                     strCavern = "Jeskyně";
                     strShaderSmooth = "Vyhlazený";
                     strShaderClassic = "Klasický";
+                    strSmoothMotion = "Plynulý pohyb";
+                    strChatFontSize = "Velikost písma chatu";
+                    strChatFontDefault = "Výchozí";
+                    strChatFontSmall = "Malé";
+                    strChatFontMedium = "Střední";
+                    strChatFontLarge = "Velké";
                     strZoom = "Přiblížení";
                     strMouseSW = "Skrolováním kolečkem myši";
                     strKeyboard = "Klávesnicí";
@@ -195,14 +198,9 @@ namespace Worms2_Settings
                     strBlood = "Krev";
                     strFastCPU = "Rychlejší tahy počítače";
                     strSave = "Uložit změny";
-                    strAudio = "Audio";
-                    strApplications = "Aplikace";
-                    strVolume = "Nastavení hlasitosti";
-                    strSoundbank = "Editor zvukové banky";
                     break;
                 case "de":
                     strSettings = "Einstellungen";
-                    strDisplay = "Bildschirm";
                     strRenderAuto = "Automatisch";
                     strMode = "Betriebsart";
                     strModeWindowed = "Fenstermodus";
@@ -217,6 +215,12 @@ namespace Worms2_Settings
                     strVsync = "Bildschirmsynchronisation";
                     strShaderSmooth = "Geglättet";
                     strShaderClassic = "Klassisch";
+                    strSmoothMotion = "Flüssige Bewegung";
+                    strChatFontSize = "Schriftgröße im Chat";
+                    strChatFontDefault = "Standard";
+                    strChatFontSmall = "Klein";
+                    strChatFontMedium = "Mittel";
+                    strChatFontLarge = "Groß";
                     strZoom = "Zoomen";
                     strMouseSW = "Mäusen mit Drehrad";
                     strKeyboard = "Tastatur";
@@ -227,14 +231,9 @@ namespace Worms2_Settings
                     strBlood = "Blut";
                     strFastCPU = "Schneller denkender Computerspieler";
                     strSave = "Speichern";
-                    strAudio = "Audio";
-                    strApplications = "Anwendungen";
-                    strVolume = "Lautstärke";
-                    strSoundbank = "Stimmenbank";
                     break;
                 case "es":
                     strSettings = "Configuraciones";
-                    strDisplay = "Pantalla";
                     strRenderAuto = "Automático";
                     strMode = "Modo";
                     strModeWindowed = "Ventana";
@@ -248,6 +247,12 @@ namespace Worms2_Settings
                     strCavern = "Cueva";
                     strShaderSmooth = "Suavizado";
                     strShaderClassic = "Clásico";
+                    strSmoothMotion = "Movimiento fluido";
+                    strChatFontSize = "Tamaño de letra del chat";
+                    strChatFontDefault = "Predeterminado";
+                    strChatFontSmall = "Pequeño";
+                    strChatFontMedium = "Mediano";
+                    strChatFontLarge = "Grande";
                     strZoom = "Zoom";
                     strMouseSW = "Rueda de desplazamiento";
                     strKeyboard = "Teclado";
@@ -258,14 +263,9 @@ namespace Worms2_Settings
                     strBlood = "Sangre";
                     strFastCPU = "Jugador del ordenador que piensa más rápido";
                     strSave = "Guardar Cambios";
-                    strAudio = "Sonido";
-                    strApplications = "Aplicaciones";
-                    strVolume = "Volumen";
-                    strSoundbank = "Banco de voces";
                     break;
                 case "es-419":
                     strSettings = "Ajustes";
-                    strDisplay = "Pantalla";
                     strRenderAuto = "Automático";
                     strMode = "Modo";
                     strModeWindowed = "Ventana";
@@ -279,6 +279,12 @@ namespace Worms2_Settings
                     strCavern = "Caverna";
                     strShaderSmooth = "Suavizado";
                     strShaderClassic = "Clásico";
+                    strSmoothMotion = "Movimiento fluido";
+                    strChatFontSize = "Tamaño de letra del chat";
+                    strChatFontDefault = "Predeterminado";
+                    strChatFontSmall = "Pequeño";
+                    strChatFontMedium = "Mediano";
+                    strChatFontLarge = "Grande";
                     strZoom = "Zoom";
                     strMouseSW = "Rueda de desplazamiento";
                     strKeyboard = "Teclado";
@@ -289,14 +295,9 @@ namespace Worms2_Settings
                     strBlood = "Sangre";
                     strFastCPU = "Jugador de la computadora que piensa más rápido";
                     strSave = "Guardar Cambios";
-                    strAudio = "Sonido";
-                    strApplications = "Aplicaciones";
-                    strVolume = "Volumen";
-                    strSoundbank = "Banco de voces";
                     break;
                 case "fr":
                     strSettings = "Paramètres";
-                    strDisplay = "Écran";
                     strRenderAuto = "Automatique";
                     strMode = "Mode";
                     strModeWindowed = "Fenêtré";
@@ -310,6 +311,12 @@ namespace Worms2_Settings
                     strCavern = "Souterrain";
                     strShaderSmooth = "Lissé";
                     strShaderClassic = "Classique";
+                    strSmoothMotion = "Mouvement fluide";
+                    strChatFontSize = "Taille du texte du chat";
+                    strChatFontDefault = "Par défaut";
+                    strChatFontSmall = "Petite";
+                    strChatFontMedium = "Moyenne";
+                    strChatFontLarge = "Grande";
                     strZoom = "Zoom";
                     strMouseSW = "Molette de souris";
                     strKeyboard = "Clavier";
@@ -320,14 +327,9 @@ namespace Worms2_Settings
                     strBlood = "Sang";
                     strFastCPU = "Joueur ordinateur qui réfléchit plus vite";
                     strSave = "Sauvegarder les modifications";
-                    strAudio = "Son";
-                    strApplications = "Applications";
-                    strVolume = "Volume";
-                    strSoundbank = "Banque de sons";
                     break;
                 case "is": //Credit: rubinho146 & friends
                     strSettings = "Stillingar";
-                    strDisplay = "Skjár";
                     strRenderAuto = "Sjálfvirka";
                     strMode = "Hamur";
                     strModeWindowed = "Gluggahamur";
@@ -342,6 +344,12 @@ namespace Worms2_Settings
                     strShader = "Skyggir";
                     strShaderSmooth = "Mýkt";
                     strShaderClassic = "Upprunalegt";
+                    strSmoothMotion = "Mjúkar hreyfingar";
+                    strChatFontSize = "Leturstærð spjalls";
+                    strChatFontDefault = "Sjálfgefið";
+                    strChatFontSmall = "Lítið";
+                    strChatFontMedium = "Meðalstórt";
+                    strChatFontLarge = "Stórt";
                     strZoom = "Aðdráttur";
                     strMouseSW = "Músarhjól";
                     strKeyboard = "Lyklaborð";
@@ -351,14 +359,9 @@ namespace Worms2_Settings
                     strBlood = "Blóð";
                     strFastCPU = "Fljótlegri umferð fyrir CPU-leikarann";
                     strSave = "Vista breytingar";
-                    strAudio = "Hljóð";
-                    strApplications = "Forrit";
-                    strVolume = "Hljóðstillingar";
-                    strSoundbank = "Hljóðsafnsritill";
                     break;
                 case "it":
                     strSettings = "Impostazioni";
-                    strDisplay = "Schermo";
                     strRenderAuto = "Automatico";
                     strMode = "Modalità";
                     strModeWindowed = "A finestra";
@@ -372,6 +375,12 @@ namespace Worms2_Settings
                     strCavern = "Caverna";
                     strShaderSmooth = "Smussato";
                     strShaderClassic = "Classico";
+                    strSmoothMotion = "Movimento fluido";
+                    strChatFontSize = "Dimensione caratteri chat";
+                    strChatFontDefault = "Predefinita";
+                    strChatFontSmall = "Piccola";
+                    strChatFontMedium = "Media";
+                    strChatFontLarge = "Grande";
                     strZoom = "Zoom";
                     strMouseSW = "Rotella scorrimento mouse";
                     strKeyboard = "Tastiera";
@@ -382,14 +391,9 @@ namespace Worms2_Settings
                     strBlood = "Sangue";
                     strFastCPU = "Giocatore del computer più veloce a pensare";
                     strSave = "Salva";
-                    strAudio = "Audio";
-                    strApplications = "Applicazioni";
-                    strVolume = "Volume";
-                    strSoundbank = "Banca di voci";
                     break;
                 case "nl":
                     strSettings = "Instellingen";
-                    strDisplay = "Scherm";
                     strRenderAuto = "Automatisch";
                     strMode = "Modus";
                     strModeWindowed = "Venster";
@@ -403,6 +407,12 @@ namespace Worms2_Settings
                     strCavern = "Grot";
                     strShaderSmooth = "Vloeiend";
                     strShaderClassic = "Klassiek";
+                    strSmoothMotion = "Vloeiende beweging";
+                    strChatFontSize = "Lettergrootte chat";
+                    strChatFontDefault = "Standaard";
+                    strChatFontSmall = "Klein";
+                    strChatFontMedium = "Gemiddeld";
+                    strChatFontLarge = "Groot";
                     strZoom = "Zoom";
                     strMouseSW = "Scrollwieltje";
                     strKeyboard = "Toetsenbord";
@@ -413,16 +423,11 @@ namespace Worms2_Settings
                     strBlood = "Bloed";
                     strFastCPU = "Sneller denkende computerspeler";
                     strSave = "Opslaan";
-                    strAudio = "Geluid";
-                    strApplications = "Applicaties";
-                    strVolume = "Volume";
-                    //strSoundbank = "SoundBank";
                     break;
                 case "pl":
                     //Credit: Dawid8 + darekols
                     strSettings = "Ustawienia";
-                    strDisplay = "Obraz";
-                    strRenderAuto = "Automatycznie";
+                    strRenderAuto = "Automatyczny";
                     strMode = "Tryb";
                     strModeWindowed = "Okno";
                     strModeFullscreen = "Pełny ekran";
@@ -435,6 +440,12 @@ namespace Worms2_Settings
                     strCavern = "Jaskinia";
                     strShaderSmooth = "Wygładzony";
                     strShaderClassic = "Klasyczny";
+                    strSmoothMotion = "Płynny ruch";
+                    strChatFontSize = "Rozmiar czcionki czatu";
+                    strChatFontDefault = "Domyślny";
+                    strChatFontSmall = "Mały";
+                    strChatFontMedium = "Średni";
+                    strChatFontLarge = "Duży";
                     strZoom = "Przybliżenie";
                     strMouseSW = "Rolka myszki";
                     strKeyboard = "Klawiatura";
@@ -445,15 +456,10 @@ namespace Worms2_Settings
                     strBlood = "Krew";
                     strFastCPU = "Szybsze tury komputera";
                     strSave = "Zapisz";
-                    strAudio = "Dźwiek";
-                    strApplications = "Aplikacje";
-                    strVolume = "Głośność";
-                    strSoundbank = "Edytor SoundBanków";
                     break;
                 case "pt":
                     //Credit: rubinho146
                     strSettings = "Opções";
-                    strDisplay = "Ecrã";
                     strRenderAuto = "Automático";
                     strMode = "Modo";
                     strModeWindowed = "Janela";
@@ -467,6 +473,12 @@ namespace Worms2_Settings
                     strCavern = "Caverna";
                     strShaderSmooth = "Suave";
                     strShaderClassic = "Clássico";
+                    strSmoothMotion = "Movimento suave";
+                    strChatFontSize = "Tamanho da letra do chat";
+                    strChatFontDefault = "Predefinido";
+                    strChatFontSmall = "Pequeno";
+                    strChatFontMedium = "Médio";
+                    strChatFontLarge = "Grande";
                     strZoom = "Zoom";
                     strMouseSW = "Roda do Rato";
                     strKeyboard = "Teclado";
@@ -477,15 +489,10 @@ namespace Worms2_Settings
                     strBlood = "Sangue";
                     strFastCPU = "Turnos rápidos para o CPU";
                     strSave = "Guardar";
-                    strAudio = "Som";
-                    strApplications = "Aplicações";
-                    strVolume = "Volume";
-                    strSoundbank = "Editor de Banco de Vozes";
                     break;
                 case "pt-br":
                     //Credit: rubinho146
                     strSettings = "Opções";
-                    strDisplay = "Tela";
                     strRenderAuto = "Automático";
                     strMode = "Modo";
                     strModeWindowed = "Janela";
@@ -499,6 +506,12 @@ namespace Worms2_Settings
                     strCavern = "Caverna";
                     strShaderSmooth = "Suave";
                     strShaderClassic = "Clássico";
+                    strSmoothMotion = "Movimento suave";
+                    strChatFontSize = "Tamanho da fonte do chat";
+                    strChatFontDefault = "Padrão";
+                    strChatFontSmall = "Pequeno";
+                    strChatFontMedium = "Médio";
+                    strChatFontLarge = "Grande";
                     strZoom = "Zoom";
                     strMouseSW = "Roda do Mouse";
                     strKeyboard = "Teclado";
@@ -509,14 +522,9 @@ namespace Worms2_Settings
                     strBlood = "Sangue";
                     strFastCPU = "Turnos rápidos para o CPU";
                     strSave = "Salvar";
-                    strAudio = "Som";
-                    strApplications = "Aplicações";
-                    strVolume = "Volume";
-                    strSoundbank = "Editor de Banco de Vozes";
                     break;
                 case "ru":
                     strSettings = "Настройки";
-                    strDisplay = "Экран";
                     strRenderAuto = "Автоматически";
                     strMode = "режим";
                     strModeWindowed = "Оконный";
@@ -532,6 +540,12 @@ namespace Worms2_Settings
                     strShader = "Шейдер";
                     strShaderSmooth = "Сглаженный";
                     strShaderClassic = "Классический";
+                    strSmoothMotion = "Плавное движение";
+                    strChatFontSize = "Размер шрифта чата";
+                    strChatFontDefault = "По умолчанию";
+                    strChatFontSmall = "Маленький";
+                    strChatFontMedium = "Средний";
+                    strChatFontLarge = "Большой";
                     strZoom = "давать крупный план";
                     strMouseSW = "колесом прокрутки";
                     strKeyboard = "Клавиатура";
@@ -542,14 +556,9 @@ namespace Worms2_Settings
                     strBlood = "Кровь";
                     strFastCPU = "Быстрее думающий компьютерный игрок";
                     strSave = "Сохранить";
-                    strAudio = "Звук";
-                    strApplications = " программное обеспечение";
-                    strVolume = "Громкость";
-                    //strSoundbank = "SoundBank";
                     break;
                 case "sv":
                     strSettings = "Inställningar";
-                    strDisplay = "Skärm";
                     strRenderAuto = "Automatiskt";
                     strMode = "Läge";
                     strModeWindowed = "Fönster";
@@ -563,6 +572,12 @@ namespace Worms2_Settings
                     strCavern = "Grotta";
                     strShaderSmooth = "Utjämnad";
                     strShaderClassic = "Klassisk";
+                    strSmoothMotion = "Mjuka rörelser";
+                    strChatFontSize = "Chattens textstorlek";
+                    strChatFontDefault = "Standard";
+                    strChatFontSmall = "Liten";
+                    strChatFontMedium = "Medel";
+                    strChatFontLarge = "Stor";
                     strZoom = "Zoom";
                     strMouseSW = "Skrollhjul";
                     strKeyboard = "Tangentbord";
@@ -573,14 +588,9 @@ namespace Worms2_Settings
                     strBlood = "Blod";
                     strFastCPU = "Snabbare tänkande datorspelare";
                     strSave = "Spara";
-                    strAudio = "Ljud";
-                    strApplications = "Tillämpningsprogram";
-                    strVolume = "Volym";
-                    //strSoundbank = "SoundBank";
                     break;
                 case "zh-Hans":
                     strSettings = "设置";
-                    strDisplay = "显示";
                     strRenderAuto = "自动";
                     strMode = "模式";
                     strModeWindowed = "窗口化";
@@ -595,6 +605,12 @@ namespace Worms2_Settings
                     strShader = "着色器";
                     strShaderSmooth = "平滑";
                     strShaderClassic = "经典";
+                    strSmoothMotion = "平滑运动";
+                    strChatFontSize = "聊天字体大小";
+                    strChatFontDefault = "默认";
+                    strChatFontSmall = "小";
+                    strChatFontMedium = "中";
+                    strChatFontLarge = "大";
                     strZoom = "缩放";
                     strMouseSW = "鼠标滚轮";
                     strKeyboard = "键盘";
@@ -605,14 +621,9 @@ namespace Worms2_Settings
                     strBlood = "血";
                     strFastCPU = "电脑即刻行动";
                     strSave = "保存更改";
-                    strAudio = "音频";
-                    strApplications = "应用程序";
-                    strVolume = "音量设置";
-                    strSoundbank = "音效库编辑器";
                     break;
                 default:
                     strSettings = "Settings";
-                    strDisplay = "Display";
                     strRenderAuto = "Auto";
                     strMode = "Mode";
                     strModeWindowed = "Windowed";
@@ -627,6 +638,12 @@ namespace Worms2_Settings
                     strShader = "Shader";
                     strShaderSmooth = "Smooth";
                     strShaderClassic = "Original";
+                    strSmoothMotion = "Smooth Motion";
+                    strChatFontSize = "Chat Font Size";
+                    strChatFontDefault = "Default";
+                    strChatFontSmall = "Small";
+                    strChatFontMedium = "Medium";
+                    strChatFontLarge = "Large";
                     strZoom = "Zoom";
                     strMouseSW = "Mouse scroll wheel";
                     strKeyboard = "Keyboard";
@@ -637,21 +654,20 @@ namespace Worms2_Settings
                     strBlood = "Blood";
                     strFastCPU = "Faster CPU turns";
                     strSave = "Save Changes";
-                    strAudio = "Audio";
-                    strApplications = "Applications";
-                    strVolume = "Volume Settings";
-                    strSoundbank = "SoundBank Editor";
                     break;
             }
 
             //Apply language to controls
             this.Text = strSettings;
-            lblHeadingDisplay.Text = strDisplay;
-            rbRenderAuto.Text = strRenderAuto;
+            cmbRenderer.Items.Clear();
+            cmbRenderer.Items.AddRange(new object[] { strRenderAuto, "OpenGL", "Direct3D 9" });
+            cmbRenderer.SelectedIndex = 0;
+            fitComboBox(cmbRenderer);
             lblMode.Text = strMode;
-            rbDisplayWindowed.Text = strModeWindowed;
-            rbDisplayFullscreen.Text = strModeFullscreen;
-            rbDisplayBorderless.Text = strModeBorderless;
+            cmbDisplay.Items.Clear();
+            cmbDisplay.Items.AddRange(new object[] { strModeWindowed, strModeFullscreen, strModeBorderless });
+            cmbDisplay.SelectedIndex = 2;
+            fitComboBox(cmbDisplay);
             lblResolution.Text = strResolution;
             cbRecommended.Text = strRecommended;
             lblResOpen.Text = strOpen;
@@ -664,33 +680,42 @@ namespace Worms2_Settings
             lblShader.Text = strShader;
             rbShaderBC.Text = strShaderSmooth;
             rbShaderNN.Text = strShaderClassic;
+            lblSmoothMotion.Text = strSmoothMotion;
+            lblChatFontSize.Text = strChatFontSize;
+            cmbChatFont.Items.Clear();
+            cmbChatFont.Items.AddRange(new object[] { strChatFontDefault, strChatFontSmall, strChatFontMedium, strChatFontLarge });
+            cmbChatFont.SelectedIndex = 2;
+            fitComboBox(cmbChatFont);
             lblZoom.Text = strZoom;
             cbZoomMouse.Text = strMouseSW;
             cbZoomKeyboard.Text = strKeyboard;
             cbZoomTouch.Text = strTouchscreen;
-            lblHeadingExtended.Text = strGame;
+            lblGame.Text = strGame;
             cbExtChat.Text = strExtendedChat;
             //cbExtBackflip.Text = strBackflip;
             cbExtBlood.Text = strBlood;
             cbFastCPU.Text = strFastCPU;
             btnSave.Text = strSave;
-            lblHeadingAudio.Text = strAudio;
-            lblApplications.Text = strApplications;
-            btnVolume.Text = strVolume;
-            btnSoundbank.Text = strSoundbank;
 
             //Populate
             populate();
         }
 
-        private int iniInt(string input)
+        private void fitComboBox(ComboBox comboBox)
+        {
+            foreach (string item in comboBox.Items) {
+                comboBox.Width = Math.Max(comboBox.Width, TextRenderer.MeasureText(item, comboBox.Font).Width + SystemInformation.VerticalScrollBarWidth + 10);
+            }
+        }
+
+        private int iniInt(string input, int fallback = 0)
         {
             try {
                 var result = Int32.Parse(input);
                 return result;
             }
             catch {
-                return 0;
+                return fallback;
             }
         }
 
@@ -715,7 +740,7 @@ namespace Worms2_Settings
             try {
                 //Check for all required files
                 if (!File.Exists(dll.W2R) || !File.Exists(ini.W2R)) {
-                    showError(errFilesMissing, true, false);
+                    showError(errFilesMissing, true);
                 }
                 else {
                     //Get Resolutions
@@ -753,34 +778,26 @@ namespace Worms2_Settings
                     {
                         settingHeightCavern = settingHeightOpen;
                     }
-                    int settingVsync = iniInt(data.W2R["Display"]["VSync"]);
+                    int settingVsync;
+                    if (!int.TryParse(data.W2R["Display"]["VSync"], out settingVsync)) {
+                        settingVsync = 1;
+                    }
                     string settingShader = iniStr(data.W2R["Enhance"]["TextureFilter"]);
+                    int settingSmoothMotion;
+                    if (!int.TryParse(data.W2R["Enhance"]["SmoothMotion"], out settingSmoothMotion)) {
+                        settingSmoothMotion = 1;
+                    }
+                    string settingChatFont = iniStr(data.W2R["Enhance"]["ChatFont"]);
 
-                    if (settingRenderer == "direct3d9") {
-                        rbRenderD3D9.Checked = true;
-                    }
-                    else if (settingRenderer == "opengl") {
-                        rbRenderOGL.Checked = true;
-                    }
-                    else {
-                        rbRenderAuto.Checked = true;
-                    }
-                    if (settingDisplayMode == "fullscreen") {
-                        rbDisplayFullscreen.Checked = true;
-                    }
-                    else if (settingDisplayMode == "windowed") {
-                        rbDisplayWindowed.Checked = true;
-                    }
-                    else{
-                        rbDisplayBorderless.Checked = true;
-                    }
+                    int rendererIndex = Array.IndexOf(rendererValues, (settingRenderer ?? string.Empty).Trim().ToLowerInvariant());
+                    cmbRenderer.SelectedIndex = rendererIndex >= 0 ? rendererIndex : 0;
+                    int displayModeIndex = Array.IndexOf(displayModeValues, (settingDisplayMode ?? string.Empty).Trim().ToLowerInvariant());
+                    cmbDisplay.SelectedIndex = displayModeIndex >= 0 ? displayModeIndex : 2;
                     txtWidthOpen.Text = settingWidthOpen.ToString();
                     txtHeightOpen.Text = settingHeightOpen.ToString();
                     txtWidthCavern.Text = settingWidthCavern.ToString();
                     txtHeightCavern.Text = settingHeightCavern.ToString();
-                    if (settingVsync == 1) {
-                        cbVsync.Checked = true;
-                    }
+                    cbVsync.Checked = settingVsync == 1;
                     if (settingShader == "nearest") {
                         rbShaderNN.Checked = true;
                     }
@@ -788,18 +805,20 @@ namespace Worms2_Settings
                         rbShaderBC.Checked = true;
                     }
 
-                    int settingZoomEnable = iniInt(data.W2R["Zoom"]["Enable"]);
-                    if (settingZoomEnable == 1) {
-                        int settingZoomMouse = iniInt(data.W2R["Zoom"]["MouseWheel"]);
-                        int settingZoomKeyboard = iniInt(data.W2R["Zoom"]["Keyboard"]);
-                        int settingZoomTouch = iniInt(data.W2R["Zoom"]["Touchscreen"]);
-                        if (settingZoomMouse == 1) { cbZoomMouse.Checked = true; }
-                        if (settingZoomKeyboard == 1) { cbZoomKeyboard.Checked = true; }
-                        if (settingZoomTouch == 1) { cbZoomTouch.Checked = true; }
-                    }
+                    cbSmoothMotion.Checked = settingSmoothMotion != 0;
+                    int chatFontIndex = Array.IndexOf(chatFontValues, (settingChatFont ?? string.Empty).Trim().ToLowerInvariant());
+                    cmbChatFont.SelectedIndex = chatFontIndex >= 0 ? chatFontIndex : 2;
+
+                    int settingZoomEnable = iniInt(data.W2R["Zoom"]["Enable"], 1);
+                    int settingZoomMouse = iniInt(data.W2R["Zoom"]["MouseWheel"], 1);
+                    int settingZoomKeyboard = iniInt(data.W2R["Zoom"]["Keyboard"], 1);
+                    int settingZoomTouch = iniInt(data.W2R["Zoom"]["Touchscreen"], 1);
+                    cbZoomMouse.Checked = settingZoomEnable == 1 && settingZoomMouse == 1;
+                    cbZoomKeyboard.Checked = settingZoomEnable == 1 && settingZoomKeyboard == 1;
+                    cbZoomTouch.Checked = settingZoomEnable == 1 && settingZoomTouch == 1;
 
                     if (!File.Exists(dll.EO)) {
-                        lblHeadingExtended.Visible = false;
+                        lblGame.Visible = false;
                         flwExtended.Visible = false;
                     }
                     else {
@@ -828,7 +847,6 @@ namespace Worms2_Settings
                     }
                     updateRecommendedCheck();
                     processCheck();
-                    this.ActiveControl = lblHeadingDisplay;
                     global.ready = true;
                     timerProcess.Enabled = true;
                 }
@@ -869,12 +887,12 @@ namespace Worms2_Settings
                 && iniInt(txtHeightOpen.Text) == open.Height
                 && iniInt(txtWidthCavern.Text) == cavern.Width
                 && iniInt(txtHeightCavern.Text) == cavern.Height
-                && rbDisplayBorderless.Checked;
+                && cmbDisplay.SelectedIndex == 2;
         }
 
         private void recommendedSettingChanged(object sender, EventArgs e)
         {
-            if (global.ready && (!(sender is RadioButton) || ((RadioButton)sender).Checked)) {
+            if (global.ready) {
                 updateRecommendedCheck();
             }
         }
@@ -891,7 +909,7 @@ namespace Worms2_Settings
                     txtHeightOpen.Text = open.Height.ToString();
                     txtWidthCavern.Text = cavern.Width.ToString();
                     txtHeightCavern.Text = cavern.Height.ToString();
-                    rbDisplayBorderless.Checked = true;
+                    cmbDisplay.SelectedIndex = 2;
                 }
                 finally {
                     global.ready = wasReady;
@@ -906,17 +924,6 @@ namespace Worms2_Settings
         private void timerProcess_Tick(object sender, EventArgs e)
         {
             processCheck();
-        }
-        private void btnVolume_Click(object sender, EventArgs e)
-        {
-            Process.Start("volume.exe");
-        }
-        private void btnSoundbank_Click(object sender, EventArgs e)
-        {
-            ProcessStartInfo _processStartInfo = new ProcessStartInfo();
-            _processStartInfo.WorkingDirectory = Path.Combine(Environment.CurrentDirectory, "Data\\Wav");
-            _processStartInfo.FileName = Path.Combine(Environment.CurrentDirectory, "Data\\Wav\\BankEditor.exe");
-            Process myProcess = Process.Start(_processStartInfo);
         }
         private void btnSave_Click(object sender, EventArgs e)
         {            
@@ -954,24 +961,8 @@ namespace Worms2_Settings
                 var parser = new FileIniDataParser();
                 //render.ini
                 //[Display]
-                if (rbRenderD3D9.Checked) {
-                    data.W2R["Display"]["Renderer"] = "direct3d9";
-                }
-                else if (rbRenderOGL.Checked) {
-                    data.W2R["Display"]["Renderer"] = "opengl";
-                }
-                else {
-                    data.W2R["Display"]["Renderer"] = "auto";
-                }
-                if (rbDisplayWindowed.Checked) {
-                    data.W2R["Display"]["DisplayMode"] = "windowed";
-                }
-                else if (rbDisplayFullscreen.Checked) {
-                    data.W2R["Display"]["DisplayMode"] = "fullscreen";
-                }
-                else if (rbDisplayBorderless.Checked) {
-                    data.W2R["Display"]["DisplayMode"] = "borderless";
-                }
+                data.W2R["Display"]["Renderer"] = cmbRenderer.SelectedIndex >= 0 ? rendererValues[cmbRenderer.SelectedIndex] : "auto";
+                data.W2R["Display"]["DisplayMode"] = cmbDisplay.SelectedIndex >= 0 ? displayModeValues[cmbDisplay.SelectedIndex] : "borderless";
                 data.W2R["Display"]["OpenWidth"] = txtWidthOpen.Text;
                 data.W2R["Display"]["OpenHeight"] = txtHeightOpen.Text;
                 data.W2R["Display"]["CavernWidth"] = txtWidthCavern.Text;
@@ -991,6 +982,9 @@ namespace Worms2_Settings
                     data.W2R["Enhance"]["TextureFilter"] = "bicubic";
                     data.W2R["Enhance"]["SmoothSkyGradient"] = "1";
                 }
+
+                data.W2R["Enhance"]["SmoothMotion"] = setCheckbox(cbSmoothMotion.Checked);
+                data.W2R["Enhance"]["ChatFont"] = cmbChatFont.SelectedIndex >= 0 ? chatFontValues[cmbChatFont.SelectedIndex] : "medium";
 
                 //[Zoom]
                 if (!cbZoomMouse.Checked && !cbZoomKeyboard.Checked && !cbZoomTouch.Checked)
@@ -1034,7 +1028,7 @@ namespace Worms2_Settings
                         catch { }
                     }
                 }
-                else if (sender is CheckBox) {
+                else if (sender is CheckBox || sender is ComboBox) {
                     try { global.sndOption.Play(); }
                     catch { }
                 }
