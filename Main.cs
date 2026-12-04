@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
+using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -17,6 +19,7 @@ namespace Worms2_Settings
         private static readonly string[] rendererValues = { "auto", "opengl", "direct3d9" };
         private static readonly string[] displayModeValues = { "windowed", "fullscreen", "borderless" };
         private static readonly string[] chatFontValues = { "default", "small", "medium", "large" };
+        private readonly List<int> frameLimitValues = new List<int> { 0, 50 };
 
         private readonly bool deferStartupLayout = LicenseManager.UsageMode != LicenseUsageMode.Designtime;
 
@@ -29,6 +32,27 @@ namespace Worms2_Settings
             if (deferStartupLayout) {
                 tblDesign.SuspendLayout();
             }
+        }
+
+        protected override void OnShown(EventArgs e)
+        {
+            base.OnShown(e);
+            int rowHeight = cmbFrameLimit.Height;
+            lblVsync.MinimumSize = new Size(0, rowHeight);
+            lblFrameLimit.MinimumSize = new Size(0, rowHeight);
+            lblChatFontSize.MinimumSize = new Size(0, cmbChatFont.Height);
+            flwVsync.PerformLayout();
+            flwChatFont.PerformLayout();
+            tblDesign.PerformLayout();
+            BeginInvoke(new MethodInvoker(clearStartupSelection));
+        }
+
+        private void clearStartupSelection()
+        {
+            ActiveControl = null;
+            cmbRenderer.SelectionLength = 0;
+            cmbFrameLimit.SelectionStart = cmbFrameLimit.Text.Length;
+            cmbFrameLimit.SelectionLength = 0;
         }
 
         public static class global{
@@ -96,6 +120,108 @@ namespace Worms2_Settings
 
         #endregion
 
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct DisplayMode
+        {
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+            public string dmDeviceName;
+            public ushort dmSpecVersion;
+            public ushort dmDriverVersion;
+            public ushort dmSize;
+            public ushort dmDriverExtra;
+            public uint dmFields;
+            public int dmPositionX;
+            public int dmPositionY;
+            public uint dmDisplayOrientation;
+            public uint dmDisplayFixedOutput;
+            public short dmColor;
+            public short dmDuplex;
+            public short dmYResolution;
+            public short dmTTOption;
+            public short dmCollate;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
+            public string dmFormName;
+            public ushort dmLogPixels;
+            public uint dmBitsPerPel;
+            public uint dmPelsWidth;
+            public uint dmPelsHeight;
+            public uint dmDisplayFlags;
+            public uint dmDisplayFrequency;
+            public uint dmICMMethod;
+            public uint dmICMIntent;
+            public uint dmMediaType;
+            public uint dmDitherType;
+            public uint dmReserved1;
+            public uint dmReserved2;
+            public uint dmPanningWidth;
+            public uint dmPanningHeight;
+        }
+
+        [DllImport("user32.dll", EntryPoint = "EnumDisplaySettingsW", CharSet = CharSet.Unicode, ExactSpelling = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool EnumDisplaySettings(string deviceName, int modeIndex, ref DisplayMode displayMode);
+
+        private void populateFrameLimits(string offText)
+        {
+            frameLimitValues.Clear();
+            frameLimitValues.Add(0);
+            frameLimitValues.Add(50);
+            string deviceName = Screen.PrimaryScreen.DeviceName;
+            const int currentSettings = -1;
+            DisplayMode currentMode = new DisplayMode();
+            currentMode.dmSize = (ushort)Marshal.SizeOf(typeof(DisplayMode));
+            if (EnumDisplaySettings(deviceName, currentSettings, ref currentMode)) {
+                for (int modeIndex = 0; ; modeIndex++) {
+                    DisplayMode mode = new DisplayMode();
+                    mode.dmSize = (ushort)Marshal.SizeOf(typeof(DisplayMode));
+                    if (!EnumDisplaySettings(deviceName, modeIndex, ref mode)) {
+                        break;
+                    }
+                    if (mode.dmPelsWidth != currentMode.dmPelsWidth || mode.dmPelsHeight != currentMode.dmPelsHeight) {
+                        continue;
+                    }
+                    int frequency = (int)mode.dmDisplayFrequency;
+                    if (frequency > 1 && !frameLimitValues.Contains(frequency)) {
+                        frameLimitValues.Add(frequency);
+                    }
+                }
+            }
+            frameLimitValues.Sort();
+            cmbFrameLimit.Items.Clear();
+            foreach (int limit in frameLimitValues) {
+                cmbFrameLimit.Items.Add(limit == 0 ? offText : limit.ToString(CultureInfo.InvariantCulture));
+            }
+            cmbFrameLimit.SelectedIndex = 0;
+            fitComboBox(cmbFrameLimit);
+            cmbFrameLimit.Height = cmbFrameLimit.PreferredHeight;
+        }
+
+        private int getFrameLimit()
+        {
+            int limit;
+            return int.TryParse(cmbFrameLimit.Text.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out limit) ? limit : 0;
+        }
+
+        private void setFrameLimit(int limit)
+        {
+            int index = frameLimitValues.IndexOf(limit);
+            cmbFrameLimit.SelectedIndex = index;
+            cmbFrameLimit.Text = index >= 0 ? cmbFrameLimit.Items[index].ToString() : limit.ToString(CultureInfo.InvariantCulture);
+            fitComboBox(cmbFrameLimit);
+        }
+
+        private void cmbFrameLimit_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsControl(e.KeyChar) && (e.KeyChar < '0' || e.KeyChar > '9')) {
+                e.Handled = true;
+            }
+        }
+
+        private void cmbFrameLimit_Validating(object sender, CancelEventArgs e)
+        {
+            setFrameLimit(getFrameLimit());
+        }
+
         private void showError(string error, bool disableControls){
             if (disableControls) {
                 foreach (Control c in tblDesign.Controls) {
@@ -162,7 +288,7 @@ namespace Worms2_Settings
             }
             
             //Translation variables
-            string strSettings, strRenderAuto, strMode, strModeWindowed, strModeFullscreen, strModeBorderless, strResolution, strRecommended, strOpen, strWidth, strHeight, strCavern, strVsync, strShader, strShaderSmooth, strShaderClassic, strSmoothMotion, strChatFontSize, strChatFontDefault, strChatFontSmall, strChatFontMedium, strChatFontLarge, strZoom, strMouseSW, strKeyboard, strTouchscreen, strGame, strExtendedChat, /*strBackflip,*/ strBlood, strFastCPU, strSave;
+            string strSettings, strRenderAuto, strMode, strModeWindowed, strModeFullscreen, strModeBorderless, strResolution, strRecommended, strOpen, strWidth, strHeight, strCavern, strVsync, strFrameLimit, strOff, strShader, strShaderSmooth, strShaderClassic, strSmoothMotion, strChatFontSize, strChatFontDefault, strChatFontSmall, strChatFontMedium, strChatFontLarge, strZoom, strMouseSW, strKeyboard, strTouchscreen, strGame, strExtendedChat, /*strBackflip,*/ strBlood, strFastCPU, strSave;
             strVsync = "V-Sync";
             strShader = "Shader";
             switch (langVal) {
@@ -180,6 +306,8 @@ namespace Worms2_Settings
                     strWidth = "Šířka";
                     strHeight = "Výška";
                     strCavern = "Jeskyně";
+                    strFrameLimit = "Limit FPS";
+                    strOff = "Vypnuto";
                     strShaderSmooth = "Vyhlazený";
                     strShaderClassic = "Klasický";
                     strSmoothMotion = "Plynulý pohyb";
@@ -213,6 +341,8 @@ namespace Worms2_Settings
                     strHeight = "Höhe";
                     strCavern = "Höhle";
                     strVsync = "Bildschirmsynchronisation";
+                    strFrameLimit = "FPS-Limit";
+                    strOff = "Aus";
                     strShaderSmooth = "Geglättet";
                     strShaderClassic = "Klassisch";
                     strSmoothMotion = "Flüssige Bewegung";
@@ -245,6 +375,8 @@ namespace Worms2_Settings
                     strWidth = "Anchura";
                     strHeight = "Altura";
                     strCavern = "Cueva";
+                    strFrameLimit = "Límite de FPS";
+                    strOff = "Desactivado";
                     strShaderSmooth = "Suavizado";
                     strShaderClassic = "Clásico";
                     strSmoothMotion = "Movimiento fluido";
@@ -277,6 +409,8 @@ namespace Worms2_Settings
                     strWidth = "Anchura";
                     strHeight = "Altura";
                     strCavern = "Caverna";
+                    strFrameLimit = "Límite de FPS";
+                    strOff = "Desactivado";
                     strShaderSmooth = "Suavizado";
                     strShaderClassic = "Clásico";
                     strSmoothMotion = "Movimiento fluido";
@@ -309,6 +443,8 @@ namespace Worms2_Settings
                     strWidth = "Largeur";
                     strHeight = "Hauteur";
                     strCavern = "Souterrain";
+                    strFrameLimit = "Limite d’images/s";
+                    strOff = "Désactivé";
                     strShaderSmooth = "Lissé";
                     strShaderClassic = "Classique";
                     strSmoothMotion = "Mouvement fluide";
@@ -341,6 +477,8 @@ namespace Worms2_Settings
                     strWidth = "Breidd";
                     strHeight = "Hæð";
                     strCavern = "Hellir";
+                    strFrameLimit = "Rammatíðnimörk";
+                    strOff = "Slökkt";
                     strShader = "Skyggir";
                     strShaderSmooth = "Mýkt";
                     strShaderClassic = "Upprunalegt";
@@ -373,6 +511,8 @@ namespace Worms2_Settings
                     strWidth = "Larghezza";
                     strHeight = "Height";
                     strCavern = "Caverna";
+                    strFrameLimit = "Limite FPS";
+                    strOff = "Disattivato";
                     strShaderSmooth = "Smussato";
                     strShaderClassic = "Classico";
                     strSmoothMotion = "Movimento fluido";
@@ -405,6 +545,8 @@ namespace Worms2_Settings
                     strWidth = "Breedte";
                     strHeight = "Hoogte";
                     strCavern = "Grot";
+                    strFrameLimit = "FPS-limiet";
+                    strOff = "Uit";
                     strShaderSmooth = "Vloeiend";
                     strShaderClassic = "Klassiek";
                     strSmoothMotion = "Vloeiende beweging";
@@ -431,16 +573,18 @@ namespace Worms2_Settings
                     strMode = "Tryb";
                     strModeWindowed = "Okno";
                     strModeFullscreen = "Pełny ekran";
-                    strModeBorderless = "Pełny ekran bez obramowania";
+                    strModeBorderless = "Bez krawędzi";
                     strResolution = "Rozdzielczość";
                     strRecommended = "Użyj zalecane";
                     strOpen = "Otwarty";
                     strWidth = "Szerokość";
                     strHeight = "Wysokość";
                     strCavern = "Jaskinia";
+                    strFrameLimit = "Limit Klatek";
+                    strOff = "Wyłączony";
                     strShaderSmooth = "Wygładzony";
                     strShaderClassic = "Klasyczny";
-                    strSmoothMotion = "Płynny ruch";
+                    strSmoothMotion = "Płynny Ruch";
                     strChatFontSize = "Rozmiar czcionki czatu";
                     strChatFontDefault = "Domyślny";
                     strChatFontSmall = "Mały";
@@ -471,6 +615,8 @@ namespace Worms2_Settings
                     strWidth = "Largura";
                     strHeight = "Altura";
                     strCavern = "Caverna";
+                    strFrameLimit = "Limite de FPS";
+                    strOff = "Desligado";
                     strShaderSmooth = "Suave";
                     strShaderClassic = "Clássico";
                     strSmoothMotion = "Movimento suave";
@@ -504,6 +650,8 @@ namespace Worms2_Settings
                     strWidth = "Largura";
                     strHeight = "Altura";
                     strCavern = "Caverna";
+                    strFrameLimit = "Limite de FPS";
+                    strOff = "Desativado";
                     strShaderSmooth = "Suave";
                     strShaderClassic = "Clássico";
                     strSmoothMotion = "Movimento suave";
@@ -537,6 +685,8 @@ namespace Worms2_Settings
                     strHeight = "высоту";
                     strCavern = "Пещера";
                     strVsync = "Вертикальная синхронизация";
+                    strFrameLimit = "Лимит FPS";
+                    strOff = "Выкл.";
                     strShader = "Шейдер";
                     strShaderSmooth = "Сглаженный";
                     strShaderClassic = "Классический";
@@ -570,6 +720,8 @@ namespace Worms2_Settings
                     strWidth = "Bredd";
                     strHeight = "Höjd";
                     strCavern = "Grotta";
+                    strFrameLimit = "FPS-gräns";
+                    strOff = "Av";
                     strShaderSmooth = "Utjämnad";
                     strShaderClassic = "Klassisk";
                     strSmoothMotion = "Mjuka rörelser";
@@ -602,6 +754,8 @@ namespace Worms2_Settings
                     strWidth = "宽度";
                     strHeight = "高度";
                     strCavern = "洞穴";
+                    strFrameLimit = "帧率上限";
+                    strOff = "关闭";
                     strShader = "着色器";
                     strShaderSmooth = "平滑";
                     strShaderClassic = "经典";
@@ -635,6 +789,8 @@ namespace Worms2_Settings
                     strWidth = "Width";
                     strHeight = "Height";
                     strCavern = "Cavern";
+                    strFrameLimit = "FPS Limit";
+                    strOff = "Off";
                     strShader = "Shader";
                     strShaderSmooth = "Smooth";
                     strShaderClassic = "Original";
@@ -677,6 +833,8 @@ namespace Worms2_Settings
             lblWidthCavern.Text = strWidth;
             lblHeightCavern.Text = strHeight;
             lblVsync.Text = strVsync;
+            lblFrameLimit.Text = strFrameLimit;
+            populateFrameLimits(strOff);
             lblShader.Text = strShader;
             rbShaderBC.Text = strShaderSmooth;
             rbShaderNN.Text = strShaderClassic;
@@ -686,6 +844,7 @@ namespace Worms2_Settings
             cmbChatFont.Items.AddRange(new object[] { strChatFontDefault, strChatFontSmall, strChatFontMedium, strChatFontLarge });
             cmbChatFont.SelectedIndex = 2;
             fitComboBox(cmbChatFont);
+            cmbChatFont.Height = cmbChatFont.PreferredHeight;
             lblZoom.Text = strZoom;
             cbZoomMouse.Text = strMouseSW;
             cbZoomKeyboard.Text = strKeyboard;
@@ -706,6 +865,7 @@ namespace Worms2_Settings
             foreach (string item in comboBox.Items) {
                 comboBox.Width = Math.Max(comboBox.Width, TextRenderer.MeasureText(item, comboBox.Font).Width + SystemInformation.VerticalScrollBarWidth + 10);
             }
+            comboBox.Width = Math.Max(comboBox.Width, TextRenderer.MeasureText(comboBox.Text, comboBox.Font).Width + SystemInformation.VerticalScrollBarWidth + 10);
         }
 
         private int iniInt(string input, int fallback = 0)
@@ -782,6 +942,7 @@ namespace Worms2_Settings
                     if (!int.TryParse(data.W2R["Display"]["VSync"], out settingVsync)) {
                         settingVsync = 1;
                     }
+                    int settingFrameLimit = iniInt(data.W2R["Display"]["LimitFPS"]);
                     string settingShader = iniStr(data.W2R["Enhance"]["TextureFilter"]);
                     int settingSmoothMotion;
                     if (!int.TryParse(data.W2R["Enhance"]["SmoothMotion"], out settingSmoothMotion)) {
@@ -798,6 +959,7 @@ namespace Worms2_Settings
                     txtWidthCavern.Text = settingWidthCavern.ToString();
                     txtHeightCavern.Text = settingHeightCavern.ToString();
                     cbVsync.Checked = settingVsync == 1;
+                    setFrameLimit(Math.Max(0, settingFrameLimit));
                     if (settingShader == "nearest") {
                         rbShaderNN.Checked = true;
                     }
@@ -973,6 +1135,9 @@ namespace Worms2_Settings
                 else {
                     data.W2R["Display"]["VSync"] = "0";
                 }
+                int frameLimit = getFrameLimit();
+                setFrameLimit(frameLimit);
+                data.W2R["Display"]["LimitFPS"] = frameLimit.ToString(CultureInfo.InvariantCulture);
                 //[Enhance]
                 if (rbShaderNN.Checked) {
                     data.W2R["Enhance"]["TextureFilter"] = "nearest";
