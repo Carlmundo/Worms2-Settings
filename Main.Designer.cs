@@ -613,8 +613,8 @@
             this.cmbRenderer.IntegralHeight = false;
             this.cmbRenderer.Items.AddRange(new object[] {
             "Auto",
-            "OpenGL",
-            "Direct3D 9"});
+            "Direct3D 9",
+            "OpenGL"});
             this.cmbRenderer.Location = new System.Drawing.Point(3, 3);
             this.cmbRenderer.Name = "cmbRenderer";
             this.cmbRenderer.Size = new System.Drawing.Size(50, 37);
@@ -710,14 +710,14 @@
             this.lblChatFontSize.AutoSize = true;
             this.lblChatFontSize.BackColor = System.Drawing.Color.Transparent;
             this.lblChatFontSize.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblChatFontSize.Location = new System.Drawing.Point(21, 439);
+            this.lblChatFontSize.Location = new System.Drawing.Point(21, 436);
             this.lblChatFontSize.Margin = new System.Windows.Forms.Padding(3);
             this.lblChatFontSize.MinimumSize = new System.Drawing.Size(0, 37);
             this.lblChatFontSize.Name = "lblChatFontSize";
-            this.lblChatFontSize.Size = new System.Drawing.Size(183, 29);
+            this.lblChatFontSize.Size = new System.Drawing.Size(183, 37);
             this.lblChatFontSize.TabIndex = 8;
-            this.lblChatFontSize.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.lblChatFontSize.Text = "Chat Font Size";
+            this.lblChatFontSize.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // flwChatFont
             // 

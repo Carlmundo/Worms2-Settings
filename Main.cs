@@ -16,7 +16,7 @@ namespace Worms2_Settings
 {
     public partial class Main : Form{
 
-        private static readonly string[] rendererValues = { "auto", "opengl", "direct3d9" };
+        private static readonly string[] rendererValues = { "auto", "direct3d9", "opengl" };
         private static readonly string[] displayModeValues = { "windowed", "fullscreen", "borderless" };
         private static readonly string[] chatFontValues = { "default", "small", "medium", "large" };
         private readonly List<int> frameLimitValues = new List<int> { 0, 50 };
@@ -816,7 +816,7 @@ namespace Worms2_Settings
             //Apply language to controls
             this.Text = strSettings;
             cmbRenderer.Items.Clear();
-            cmbRenderer.Items.AddRange(new object[] { strRenderAuto, "OpenGL", "Direct3D 9" });
+            cmbRenderer.Items.AddRange(new object[] { strRenderAuto, "Direct3D 9", "OpenGL" });
             cmbRenderer.SelectedIndex = 0;
             fitComboBox(cmbRenderer);
             lblMode.Text = strMode;
