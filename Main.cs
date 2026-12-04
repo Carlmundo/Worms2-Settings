@@ -954,28 +954,6 @@ namespace Worms2_Settings
                 var parser = new FileIniDataParser();
                 //render.ini
                 //[Display]
-                data.W2R["Display"]["OpenWidth"] = txtWidthOpen.Text;
-                data.W2R["Display"]["OpenHeight"] = txtHeightOpen.Text;
-                data.W2R["Display"]["CavernWidth"] = txtWidthCavern.Text;
-                data.W2R["Display"]["CavernHeight"] = txtHeightCavern.Text;
-
-                if (rbDisplayWindowed.Checked) {
-                    data.W2R["Display"]["DisplayMode"] = "windowed";
-                }
-                else if (rbDisplayFullscreen.Checked) {
-                    data.W2R["Display"]["DisplayMode"] = "fullscreen";
-                }
-                else if (rbDisplayBorderless.Checked) {
-                    data.W2R["Display"]["DisplayMode"] = "borderless";
-                }
-
-                if (cbVsync.Checked) {
-                    data.W2R["Display"]["VSync"] = "1";
-                }
-                else {
-                    data.W2R["Display"]["VSync"] = "0";
-                }
-
                 if (rbRenderD3D9.Checked) {
                     data.W2R["Display"]["Renderer"] = "direct3d9";
                 }
@@ -985,7 +963,25 @@ namespace Worms2_Settings
                 else {
                     data.W2R["Display"]["Renderer"] = "auto";
                 }
-
+                if (rbDisplayWindowed.Checked) {
+                    data.W2R["Display"]["DisplayMode"] = "windowed";
+                }
+                else if (rbDisplayFullscreen.Checked) {
+                    data.W2R["Display"]["DisplayMode"] = "fullscreen";
+                }
+                else if (rbDisplayBorderless.Checked) {
+                    data.W2R["Display"]["DisplayMode"] = "borderless";
+                }
+                data.W2R["Display"]["OpenWidth"] = txtWidthOpen.Text;
+                data.W2R["Display"]["OpenHeight"] = txtHeightOpen.Text;
+                data.W2R["Display"]["CavernWidth"] = txtWidthCavern.Text;
+                data.W2R["Display"]["CavernHeight"] = txtHeightCavern.Text;
+                if (cbVsync.Checked) {
+                    data.W2R["Display"]["VSync"] = "1";
+                }
+                else {
+                    data.W2R["Display"]["VSync"] = "0";
+                }
                 //[Enhance]
                 if (rbShaderNN.Checked) {
                     data.W2R["Enhance"]["TextureFilter"] = "nearest";
