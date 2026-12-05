@@ -78,6 +78,17 @@ namespace Worms2_Settings
             public static IniData W2R,EO;
         }
 
+        internal static FileIniDataParser CreateIniParser()
+        {
+            var parser = new FileIniDataParser();
+            var config = parser.Parser.Configuration;
+            config.CommentString = ";";
+            config.SkipInvalidLines = true;
+            config.AllowDuplicateKeys = true;
+            config.AllowDuplicateSections = true;
+            return parser;
+        }
+
         #region DisplayResolution
         [DllImport("gdi32.dll", CharSet = CharSet.Auto, SetLastError = true, ExactSpelling = true)]
         public static extern int GetDeviceCaps(IntPtr hDC, int nIndex);
@@ -909,12 +920,7 @@ namespace Worms2_Settings
                     screenRes.height = screen.Height;
 
                     //Parse INI data
-                    var parser = new FileIniDataParser();
-                    IniParser.Model.Configuration.IniParserConfiguration config = parser.Parser.Configuration;
-                    config.CommentString = ";";
-                    config.SkipInvalidLines = true;
-                    config.AllowDuplicateKeys = true;
-                    config.AllowDuplicateSections = true;
+                    var parser = CreateIniParser();
                     data.W2R = parser.ReadFile(ini.W2R);
 
                     //Get current values

@@ -1,5 +1,4 @@
-﻿using IniParser;
-using System;
+﻿using System;
 using System.Text;
 using System.Threading;
 using System.Windows.Forms;
@@ -32,7 +31,7 @@ namespace Worms2_Settings
 
                 //Create files
                 Encoding UTF8withoutBOM = new UTF8Encoding(false);
-                var parser = new FileIniDataParser();
+                var parser = CreateIniParser();
                 data.W2R = parser.ReadFile(ini.W2R);
                 data.W2R["Display"]["OpenWidth"] = open.Width.ToString();
                 data.W2R["Display"]["OpenHeight"] = open.Height.ToString();
