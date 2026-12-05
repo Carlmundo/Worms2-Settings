@@ -60,9 +60,7 @@ namespace Worms2_Settings
         private void clearStartupSelection()
         {
             ActiveControl = null;
-            cmbRenderer.SelectionLength = 0;
-            cmbFrameLimit.SelectionStart = cmbFrameLimit.Text.Length;
-            cmbFrameLimit.SelectionLength = 0;
+            cmbFrameLimit.Select(cmbFrameLimit.Text.Length, 0);
         }
 
         public static class global{
