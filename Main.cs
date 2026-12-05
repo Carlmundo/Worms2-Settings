@@ -31,6 +31,10 @@ namespace Worms2_Settings
             InitializeComponent();
             if (deferStartupLayout) {
                 tblDesign.SuspendLayout();
+                //Each flow panel lays out its own row when labels and values change.
+                foreach (Control row in tblDesign.Controls) {
+                    if (row is FlowLayoutPanel) row.SuspendLayout();
+                }
             }
         }
 
@@ -280,11 +284,12 @@ namespace Worms2_Settings
                 lblVsync.MinimumSize = new Size(0, rowHeight);
                 lblFrameLimit.MinimumSize = new Size(0, rowHeight);
                 lblChatFontSize.MinimumSize = new Size(0, cmbChatFont.Height);
-                flwVsync.PerformLayout();
-                flwChatFont.PerformLayout();
             }
             finally {
                 if (deferStartupLayout) {
+                    foreach (Control row in tblDesign.Controls) {
+                        if (row is FlowLayoutPanel) row.ResumeLayout(true);
+                    }
                     tblDesign.ResumeLayout(true);
                     ResumeLayout(true);
                 }
@@ -886,10 +891,11 @@ namespace Worms2_Settings
 
         private void fitComboBox(ComboBox comboBox)
         {
+            int textWidth = TextRenderer.MeasureText(comboBox.Text, comboBox.Font).Width;
             foreach (string item in comboBox.Items) {
-                comboBox.Width = Math.Max(comboBox.Width, TextRenderer.MeasureText(item, comboBox.Font).Width + SystemInformation.VerticalScrollBarWidth + 10);
+                textWidth = Math.Max(textWidth, TextRenderer.MeasureText(item, comboBox.Font).Width);
             }
-            comboBox.Width = Math.Max(comboBox.Width, TextRenderer.MeasureText(comboBox.Text, comboBox.Font).Width + SystemInformation.VerticalScrollBarWidth + 10);
+            comboBox.Width = Math.Max(comboBox.Width, textWidth + SystemInformation.VerticalScrollBarWidth + 10);
         }
 
         private int iniInt(string input, int fallback = 0)
