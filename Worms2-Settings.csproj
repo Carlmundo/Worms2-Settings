@@ -121,9 +121,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="BuildBothFrameworks">
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build"
-             Properties="Configuration=Release;TargetFrameworkVersion=v3.0" />
-    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build"
-             Properties="Configuration=Release;TargetFrameworkVersion=v4.6.2" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build" Properties="Configuration=Release;TargetFrameworkVersion=v3.0" />
+    <MSBuild Projects="$(MSBuildProjectFullPath)" Targets="Build" Properties="Configuration=Release;TargetFrameworkVersion=v4.6.2" />
   </Target>
 </Project>
