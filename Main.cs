@@ -34,16 +34,22 @@ namespace Worms2_Settings
             }
         }
 
+        protected override CreateParams CreateParams
+        {
+            get {
+                CreateParams parameters = base.CreateParams;
+                if (deferStartupLayout) {
+                    //Buffer the whole control tree, including native controls on CLR 2.0.
+                    const int WS_EX_COMPOSITED = 0x02000000;
+                    parameters.ExStyle |= WS_EX_COMPOSITED;
+                }
+                return parameters;
+            }
+        }
+
         protected override void OnShown(EventArgs e)
         {
             base.OnShown(e);
-            int rowHeight = cmbFrameLimit.Height;
-            lblVsync.MinimumSize = new Size(0, rowHeight);
-            lblFrameLimit.MinimumSize = new Size(0, rowHeight);
-            lblChatFontSize.MinimumSize = new Size(0, cmbChatFont.Height);
-            flwVsync.PerformLayout();
-            flwChatFont.PerformLayout();
-            tblDesign.PerformLayout();
             BeginInvoke(new MethodInvoker(clearStartupSelection));
         }
 
@@ -269,6 +275,13 @@ namespace Worms2_Settings
         private void Main_Load(object sender, EventArgs e){
             try {
                 loadSettings();
+                //Set final row heights while layout is suspended and before the form is visible.
+                int rowHeight = cmbFrameLimit.Height;
+                lblVsync.MinimumSize = new Size(0, rowHeight);
+                lblFrameLimit.MinimumSize = new Size(0, rowHeight);
+                lblChatFontSize.MinimumSize = new Size(0, cmbChatFont.Height);
+                flwVsync.PerformLayout();
+                flwChatFont.PerformLayout();
             }
             finally {
                 if (deferStartupLayout) {
