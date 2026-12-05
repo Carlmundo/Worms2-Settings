@@ -19,6 +19,8 @@ namespace Worms2_Settings
         private static readonly string[] rendererValues = { "auto", "direct3d9", "opengl" };
         private static readonly string[] displayModeValues = { "windowed", "fullscreen", "borderless" };
         private static readonly string[] chatFontValues = { "default", "small", "medium", "large" };
+        //XP's whole-window compositing paints solid blocks over transparent flow panels.
+        private static readonly bool useCompositedPainting = Environment.OSVersion.Version.Major >= 6;
         private readonly List<int> frameLimitValues = new List<int> { 0, 50 };
 
         private readonly bool deferStartupLayout = LicenseManager.UsageMode != LicenseUsageMode.Designtime;
@@ -42,7 +44,7 @@ namespace Worms2_Settings
         {
             get {
                 CreateParams parameters = base.CreateParams;
-                if (deferStartupLayout) {
+                if (deferStartupLayout && useCompositedPainting) {
                     //Buffer the whole control tree, including native controls on CLR 2.0.
                     const int WS_EX_COMPOSITED = 0x02000000;
                     parameters.ExStyle |= WS_EX_COMPOSITED;
@@ -295,10 +297,17 @@ namespace Worms2_Settings
         }
 
         private void loadSettings(){
-            //Fix flickering
-            typeof(Panel).InvokeMember("DoubleBuffered",
-            BindingFlags.SetProperty | BindingFlags.Instance | BindingFlags.NonPublic,
-            null, tblDesign, new object[] { true });
+            //Buffer the background panel and use managed row buffering on XP.
+            PropertyInfo doubleBuffered = typeof(Panel).GetProperty("DoubleBuffered",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            doubleBuffered.SetValue(tblDesign, true, null);
+            if (!useCompositedPainting) {
+                foreach (Control row in tblDesign.Controls) {
+                    if (row is FlowLayoutPanel) {
+                        doubleBuffered.SetValue(row, true, null);
+                    }
+                }
+            }
 
             //Check Language
             string langFile = "language.txt";
